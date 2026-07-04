@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDE — אודות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:     #0A0A0A;
+      --white:     #FFFFFF;
+      --off-white: #F7F6F3;
+      --gray:      #888888;
+      --light:     #E8E6E1;
+      --gold:      #B8976A;
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'Heebo', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--off-white); color: var(--black); font-family: var(--sans); font-weight: 300; direction: rtl; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 60px;
+      transition: background 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(247,246,243,0.96);
+      backdrop-filter: blur(8px);
+      padding: 18px 60px;
+      border-bottom: 1px solid var(--light);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 26px; font-weight: 400;
+      letter-spacing: 6px; text-decoration: none; color: var(--white);
+      transition: color 0.4s; direction: ltr;
+    }
+    nav.scrolled .nav-logo { color: var(--black); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; letter-spacing: 0.5px;
+      text-decoration: none; color: var(--white);
+      opacity: 0.85; transition: opacity 0.2s, color 0.4s;
+    }
+    nav.scrolled .nav-links a { color: var(--black); }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a.active { opacity: 1; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .nav-icons { display: flex; gap: 22px; align-items: center; }
+    .nav-icons a { display: flex; line-height: 0; } .nav-icons svg { width: 20px; height: 20px; stroke: var(--white); fill: none; cursor: pointer; transition: stroke 0.4s; }
+    nav.scrolled .nav-icons svg { stroke: var(--black); }
+    .cart-icon-wrap { position: relative; cursor: pointer; } .wish-icon-wrap { position: relative; cursor: pointer; } .wish-badge { position: absolute; top: -7px; left: -7px; background: var(--gold); color: var(--white); font-size: 9px; font-family: var(--sans); width: 16px; height: 16px; border-radius: 50%; display: none; align-items: center; justify-content: center; } .wish-badge.show { display: flex; }
+    .cart-badge {
+      position: absolute; top: -7px; left: -7px;
+      background: var(--white); color: var(--black);
+      font-size: 9px; font-family: var(--sans);
+      width: 16px; height: 16px; border-radius: 50%;
+      display: none; align-items: center; justify-content: center;
+    }
+    nav.scrolled .cart-badge { background: var(--black); color: var(--white); }
+    .cart-badge.show { display: flex; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 82vh; position: relative;
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+    }
+    .hero-content {
+      position: relative; color: var(--white);
+      padding: 0 80px 80px;
+    }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 3px; opacity: 0.65; margin-bottom: 16px; }
+    .hero-title {
+      font-family: var(--serif); font-size: clamp(52px, 7vw, 96px);
+      font-weight: 300; line-height: 1; letter-spacing: -1px;
+      direction: ltr;
+    }
+    .hero-title em { font-style: italic; }
+
+    /* ── MANIFESTO ── */
+    .manifesto {
+      padding: 120px 60px;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .manifesto-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 36px; }
+    .manifesto-quote {
+      font-family: var(--serif); font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 300; font-style: italic; line-height: 1.45;
+      margin-bottom: 40px; direction: ltr;
+    }
+    .manifesto-text {
+      font-size: 15px; line-height: 1.9; color: var(--gray);
+      max-width: 600px; margin: 0 auto;
+    }
+
+    /* ── STORY ── */
+    .story {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 640px;
+    }
+    .story-text {
+      padding: 80px 72px 80px 60px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .story-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 28px; }
+    .story-title {
+      font-family: var(--serif); font-size: clamp(34px, 3vw, 46px);
+      font-weight: 300; line-height: 1.2; margin-bottom: 28px;
+    }
+    .story-body {
+      font-size: 14px; line-height: 1.95; color: #555;
+    }
+    .story-body p + p { margin-top: 18px; }
+    .story-img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; min-height: 560px;
+    }
+
+    /* ── VALUES ── */
+    .values-section { padding: 100px 60px; }
+    .values-header { text-align: center; margin-bottom: 70px; }
+    .values-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 16px; }
+    .values-title {
+      font-family: var(--serif); font-size: clamp(34px, 4vw, 52px); font-weight: 300;
+    }
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+    .value-item {}
+    .value-num {
+      font-family: var(--serif); font-size: 13px; font-style: italic;
+      color: var(--gold); margin-bottom: 20px; display: block;
+    }
+    .value-name {
+      font-family: var(--serif); font-size: 22px; font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .value-text { font-size: 13px; line-height: 1.85; color: var(--gray); }
+
+    /* ── MATERIALS DARK ── */
+    .materials {
+      background: var(--black); color: var(--white);
+      padding: 110px 60px;
+    }
+    .materials-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .materials-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 28px; }
+    .materials-title {
+      font-family: var(--serif); font-size: clamp(32px, 3vw, 48px);
+      font-weight: 300; line-height: 1.2; margin-bottom: 28px;
+    }
+    .materials-text { font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.6); margin-bottom: 48px; }
+    .materials-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .materials-list li {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 13px; color: rgba(255,255,255,0.75);
+    }
+    .materials-list li:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+    .mat-name { font-family: var(--serif); font-size: 18px; font-weight: 300; color: var(--white); }
+    .mat-tag {
+      font-size: 10px; letter-spacing: 1.5px;
+      color: var(--gold); border: 1px solid rgba(184,151,106,0.4);
+      padding: 4px 10px;
+    }
+    .materials-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    }
+
+    /* ── FULL-WIDTH IMAGE ── */
+    .full-img-section { height: 60vh; overflow: hidden; }
+    .full-img-section img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+    /* ── CTA ── */
+    .cta-section { padding: 120px 60px; text-align: center; }
+    .cta-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 28px; }
+    .cta-title {
+      font-family: var(--serif); font-size: clamp(36px, 4vw, 58px);
+      font-weight: 300; font-style: italic; margin-bottom: 40px;
+      direction: ltr;
+    }
+    .cta-btn {
+      display: inline-block; font-size: 12px; letter-spacing: 2px;
+      color: var(--white); background: var(--black);
+      padding: 16px 48px; text-decoration: none;
+      transition: background 0.3s;
+    }
+    .cta-btn:hover { background: #222; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter { padding: 100px 60px; text-align: center; border-top: 1px solid var(--light); }
+    .newsletter-title { font-family: var(--serif); font-size: clamp(28px, 3vw, 42px); font-weight: 300; margin-bottom: 12px; }
+    .newsletter-sub { font-size: 13px; color: var(--gray); margin-bottom: 36px; }
+    .newsletter-form { display: flex; justify-content: center; max-width: 440px; margin: 0 auto; direction: ltr; }
+    .newsletter-form input {
+      flex: 1; padding: 14px 20px; font-family: var(--sans); font-size: 13px;
+      border: 1px solid var(--light); border-left: none; background: var(--white);
+      outline: none; color: var(--black); direction: rtl;
+    }
+    .newsletter-form input::placeholder { color: var(--gray); }
+    .newsletter-form button {
+      padding: 14px 28px; background: var(--black); color: var(--white);
+      font-family: var(--sans); font-size: 12px; letter-spacing: 1px;
+      border: none; cursor: pointer; transition: background 0.3s;
+    }
+    .newsletter-form button:hover { background: #222; }
+    .newsletter-form.hide { display: none; }
+    .newsletter-success { display: none; font-size: 13px; color: #2f6b3a; margin-top: 18px; }
+    .newsletter-success.show { display: block; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: var(--white); padding: 70px 60px 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+    .footer-brand { padding-right: 48px; text-align: right; }
+    .footer-brand-name { font-family: var(--serif); font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; display: block; }
+    .footer-brand-tagline { font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.4); display: block; }
+    .footer-col-title { font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { font-size: 13px; color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; text-align: center; }
+    .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .footer-legal-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 12px; flex-wrap: wrap; }
+    .footer-legal-links a { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-legal-links a:hover { color: rgba(255,255,255,0.8); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 22px 24px; }
+      nav.scrolled { padding: 14px 24px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 28px 56px; }
+      .manifesto { padding: 80px 28px; }
+      .story { grid-template-columns: 1fr; }
+      .story-text { padding: 60px 28px; }
+      .story-img { min-height: 420px; }
+      .values-section { padding: 70px 24px; }
+      .values-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .materials { padding: 70px 24px; }
+      .materials-inner { grid-template-columns: 1fr; gap: 48px; }
+      .materials-img { display: none; }
+      .full-img-section { height: 44vh; }
+      .cta-section { padding: 80px 24px; }
+      .newsletter { padding: 70px 24px; }
+      footer { padding: 50px 24px 30px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    /* ── COOKIE BANNER ── */
+    .cookie-banner {
+      position: fixed; bottom: 0; right: 0; left: 0; z-index: 200;
+      background: var(--black); color: var(--white);
+      padding: 22px 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      transform: translateY(100%); transition: transform 0.5s ease;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+    }
+    .cookie-banner.show { transform: translateY(0); }
+    .cookie-text { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+    .cookie-text a { color: var(--white); text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+    .cookie-btn { font-size: 12px; letter-spacing: 1px; padding: 12px 26px; cursor: pointer; border: none; font-family: var(--sans); transition: background 0.3s, opacity 0.3s; white-space: nowrap; }
+    .cookie-btn-accept { background: var(--white); color: var(--black); }
+    .cookie-btn-accept:hover { background: var(--light); }
+    .cookie-btn-decline { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); }
+    .cookie-btn-decline:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+    @media (max-width: 900px) {
+      .cookie-banner { flex-direction: column; align-items: flex-start; padding: 20px 24px; gap: 16px; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
+    /* ── SEARCH OVERLAY ── */
+    .search-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(10,10,10,0.6); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 90px 24px;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s;
+    }
+    .search-overlay.open { opacity: 1; visibility: visible; }
+    .search-panel {
+      background: var(--off-white); width: 100%; max-width: 640px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      transform: translateY(-16px); transition: transform 0.3s;
+      max-height: 78vh; display: flex; flex-direction: column;
+    }
+    .search-overlay.open .search-panel { transform: translateY(0); }
+    .search-input-wrap { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid var(--light); }
+    .search-icon-lg { width: 20px; height: 20px; stroke: var(--gray); fill: none; flex-shrink: 0; }
+    .search-input { flex: 1; border: none; outline: none; background: transparent; font-family: var(--sans); font-size: 16px; color: var(--black); }
+    .search-input::placeholder { color: var(--gray); }
+    .search-close { border: none; background: transparent; cursor: pointer; font-size: 16px; color: var(--gray); padding: 4px; line-height: 1; }
+    .search-close:hover { color: var(--black); }
+    .search-hint { font-size: 12px; color: var(--gray); padding: 18px 20px; text-align: center; }
+    .search-results { overflow-y: auto; }
+    .search-result { display: flex; align-items: center; gap: 16px; padding: 14px 20px; cursor: pointer; transition: background 0.15s; text-decoration: none; color: var(--black); }
+    .search-result:hover { background: var(--white); }
+    .search-result img { width: 52px; height: 66px; object-fit: cover; flex-shrink: 0; }
+    .search-result-info { flex: 1; }
+    .search-result-name { font-family: var(--serif); font-size: 15px; margin-bottom: 4px; }
+    .search-result-cat { font-size: 11px; color: var(--gray); }
+    .search-result-price { font-family: var(--serif); font-size: 14px; color: var(--gold); white-space: nowrap; }
+    .search-empty { padding: 40px 20px; text-align: center; font-size: 13px; color: var(--gray); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">NORDE</a>
+    <ul class="nav-links">
+      <li><a href="shop.html?cat=women">נשים</a></li>
+      <li><a href="shop.html?cat=men">גברים</a></li>
+      <li><a href="shop.html?cat=new">חדש</a></li>
+      <li><a href="shop.html?cat=sale">מבצע</a></li>
+      <li><a href="about.html" class="active">אודות</a></li>
+    </ul>
+    <div class="nav-icons">
+      <svg id="search-trigger" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <a href="login.html"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a><a href="wishlist.html" class="wish-icon-wrap"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="wish-badge" id="wish-badge"></span></a>
+      <a href="cart.html" class="cart-icon-wrap">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="nav-badge"></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">NORDE — מאז 2024</p>
+      <h1 class="hero-title">The story<br>of <em>less.</em></h1>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <p class="manifesto-label">הפילוסופיה שלנו</p>
+    <blockquote class="manifesto-quote">
+      "We didn't set out to make clothing.<br>We set out to make a statement."
+    </blockquote>
+    <p class="manifesto-text">
+      NORDE נולדה מתוך אמונה אחת פשוטה: בעולם שמציע יותר מדי, הכוח האמיתי הוא לדעת מה לוותר עליו.
+      כל פריט שאנו מעצבים הוא תשובה לשאלה — מה נשאר כשמורידים את כל המיותר?
+    </p>
+  </section>
+
+  <!-- STORY -->
+  <section class="story">
+    <div class="story-text">
+      <p class="story-label">הסיפור שלנו</p>
+      <h2 class="story-title">עיצוב שמאמין<br>בכוח של ריסון</h2>
+      <div class="story-body">
+        <p>
+          ב-2024, כשהאופנה רצה מהר יותר מתמיד, החלטנו ללכת בכיוון ההפוך.
+          במקום קולקציות אינסופיות וטרנדים שנמוגים תוך חודשים, בנינו מותג שמאמין שהביגוד הטוב ביותר הוא זה שאתה לובש שוב ושוב, שנה אחרי שנה.
+        </p>
+        <p>
+          כל פריט לבוש ב-NORDE עובר תהליך עיצוב ממוקד: מה שניתן להסיר — מוסר.
+          מה שנשאר הוא גרעין טהור של חומר, חיתוך ופרטי גמר.
+          לא פחות, לא יותר.
+        </p>
+        <p>
+          אנחנו מעצבים עבור אנשים שלא צריכים להכריז על עצמם — שמאפשרים לאיכות מה שהם לובשים לדבר במקומם.
+        </p>
+      </div>
+    </div>
+    <img
+      class="story-img"
+      src="https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=900&q=80"
+      alt="NORDE story"
+    />
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="values-header">
+      <p class="values-label">מה מוביל אותנו</p>
+      <h2 class="values-title">ארבעה עקרונות</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-item">
+        <span class="value-num">01</span>
+        <h3 class="value-name">איכות על פני כמות</h3>
+        <p class="value-text">אנחנו מייצרים פחות פריטים, אבל כל אחד מהם נבנה להישאר. ביגוד שמתבגר יפה — לא כזה שמתבלה.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">02</span>
+        <h3 class="value-name">חומרים טבעיים</h3>
+        <p class="value-text">פשתן, צמר מרינו, כותנה אורגנית, משי. אנחנו לא משתמשים בסיבים סינתטיים — רק בטבע שנמצא לפני עידן הפלסטיק.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">03</span>
+        <h3 class="value-name">עיצוב נצחי</h3>
+        <p class="value-text">אין לנו "עונות" במובן המסורתי. יש לנו פריטים שמתאימים לכל עונה, לכל שנה, לכל גוף. מינימליזם כשפת עיצוב — לא כטרנד.</p>
+      </div>
+      <div class="value-item">
+        <span class="value-num">04</span>
+        <h3 class="value-name">יצור אחראי</h3>
+        <p class="value-text">אצווה קטנה, אפס פסולת. אנחנו מייצרים לפי ביקוש אמיתי, עובדים עם יצרנים שמשלמים שכר הוגן ושומרים על סביבת ייצור בטוחה.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="materials">
+    <div class="materials-inner">
+      <div>
+        <p class="materials-label">מה אנחנו בוחרים</p>
+        <h2 class="materials-title">חומרים שמספרים<br>את הסיפור שלהם</h2>
+        <p class="materials-text">
+          מהחוט הראשון ועד התפר האחרון, כל בד נבחר בקפידה.
+          אנחנו עובדים רק עם ספקים שמחויבים לאותם עקרונות שאנחנו מחזיקים — שקיפות, איכות וכבוד לסביבה.
+        </p>
+        <ul class="materials-list">
+          <li>
+            <span class="mat-name">פשתן טבעי</span>
+            <span class="mat-tag">LINEN</span>
+          </li>
+          <li>
+            <span class="mat-name">צמר מרינו</span>
+            <span class="mat-tag">MERINO WOOL</span>
+          </li>
+          <li>
+            <span class="mat-name">כותנה מצרית</span>
+            <span class="mat-tag">EGYPTIAN COTTON</span>
+          </li>
+          <li>
+            <span class="mat-name">משי טבעי</span>
+            <span class="mat-tag">NATURAL SILK</span>
+          </li>
+          <li>
+            <span class="mat-name">ויסקוזה ממוחזרת</span>
+            <span class="mat-tag">RECYCLED VISCOSE</span>
+          </li>
+        </ul>
+      </div>
+      <img
+        class="materials-img"
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
+        alt="NORDE materials"
+      />
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH IMAGE -->
+  <div class="full-img-section">
+    <img
+      src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1800&q=80"
+      alt="NORDE collection"
+    />
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <p class="cta-label">הקולקציה</p>
+    <h2 class="cta-title">Ready to wear<br><em>less.</em></h2>
+    <a href="shop.html" class="cta-btn">גלו את הקולקציה</a>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <h2 class="newsletter-title">נשארים מעודכנים</h2>
+    <p class="newsletter-sub">קולקציות, מבצעים בלעדיים — ולא יותר מזה.</p>
+    <form class="newsletter-form" id="newsletter-form" onsubmit="return nordeSubscribe(event)">
+      <button type="submit">הרשמה</button>
+      <input type="email" placeholder="כתובת המייל שלך" required />
+    </form>
+    <p class="newsletter-success" id="newsletter-success">✓ תודה שנרשמתם! עדכונים וקולקציות חדשות יגיעו ישר למייל.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">NORDE</div>
+        <div class="footer-brand-tagline">Less is everything.</div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">קנייה</p>
+        <ul>
+          <li><a href="shop.html?cat=women">נשים</a></li>
+          <li><a href="shop.html?cat=men">גברים</a></li>
+          <li><a href="shop.html?cat=new">הגעות חדשות</a></li>
+          <li><a href="shop.html?cat=sale">מבצע</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">מידע</p>
+        <ul>
+          <li><a href="about.html">אודותינו</a></li>
+          <li><a href="sustainability.html">קיימות</a></li>
+          <li><a href="size-guide.html">מדריך מידות</a></li>
+          <li><a href="contact.html">צור קשר</a></li>
+          <li><a href="privacy-policy.html">מדיניות פרטיות</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">תמיכה</p>
+        <ul>
+          <li><a href="shipping-returns.html#shipping">משלוח</a></li>
+          <li><a href="shipping-returns.html#returns">החזרות</a></li>
+          <li><a href="faq.html">שאלות נפוצות</a></li>
+          <li><a href="order-tracking.html">מעקב הזמנה</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="privacy-policy.html">מדיניות פרטיות</a>
+        <a href="terms.html">תקנון אתר</a>
+        <a href="accessibility.html">הצהרת נגישות</a>
+      </div>
+      <p class="footer-copy">© 2026 NORDE. כל הזכויות שמורות.</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+    (function() {
+      const cart = JSON.parse(localStorage.getItem('norde_cart') || '[]');
+      const n = cart.reduce((s, i) => s + i.qty, 0);
+      const badge = document.getElementById('nav-badge');
+      if (badge && n > 0) { badge.textContent = n; badge.classList.add('show'); }
+      const wn = JSON.parse(localStorage.getItem('norde_wishlist') || '[]').length;
+      const wbadge = document.getElementById('wish-badge');
+      if (wbadge && wn > 0) { wbadge.textContent = wn; wbadge.classList.add('show'); }
+    })();
+
+    function nordeSubscribe(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-form').classList.add('hide');
+      document.getElementById('newsletter-success').classList.add('show');
+      return false;
+    }
+  </script>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookie-banner">
+    <p class="cookie-text">
+      האתר משתמש בעוגיות כדי לשפר את חוויית הגלישה, להתאים תוכן ולנתח תנועה.
+      בהמשך הגלישה באתר אתם מסכימים לשימוש בעוגיות בהתאם ל<a href="privacy-policy.html">מדיניות הפרטיות</a> שלנו.
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-decline" onclick="nordeCookieChoice(false)">רק הכרחיות</button>
+      <button class="cookie-btn cookie-btn-accept" onclick="nordeCookieChoice(true)">קיבלתי</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const KEY = 'norde_cookie_consent';
+      const banner = document.getElementById('cookie-banner');
+      if (banner && !localStorage.getItem(KEY)) {
+        setTimeout(() => banner.classList.add('show'), 800);
+      }
+      window.nordeCookieChoice = function(accepted) {
+        localStorage.setItem(KEY, accepted ? 'accepted' : 'declined');
+        banner.classList.remove('show');
+      };
+    })();
+  </script>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-panel">
+      <div class="search-input-wrap">
+        <svg class="search-icon-lg" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="חיפוש מוצרים..." autocomplete="off" />
+        <button class="search-close" id="search-close" aria-label="סגירה">✕</button>
+      </div>
+      <p class="search-hint" id="search-hint">הקלידו לפחות 2 תווים לחיפוש — למשל "פשתן", "סוודר" או "מכנס"</p>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    const NORDE_PRODUCTS = [
+      { id: 1,  name: "חולצת פשתן מינימלית",      cat: "נשים",  price: 420, img: "https://images.unsplash.com/photo-1594597881755-c9cc88d21552?auto=format&fit=crop&w=200&q=80" },
+      { id: 2,  name: "שמלת סליפ משי",             cat: "נשים",  price: 490, img: "https://images.unsplash.com/photo-1594739033447-80ab21e24b4c?auto=format&fit=crop&w=200&q=80" },
+      { id: 3,  name: "מכנסי קרפ רחבים",           cat: "נשים",  price: 520, img: "https://images.unsplash.com/photo-1765044006785-4b25587747c1?auto=format&fit=crop&w=200&q=80" },
+      { id: 4,  name: "ג'קט מובנה",                cat: "נשים",  price: 890, img: "https://images.unsplash.com/photo-1590399830217-8db7489f911e?auto=format&fit=crop&w=200&q=80" },
+      { id: 5,  name: "סריג צמר רך",               cat: "נשים",  price: 480, img: "https://images.unsplash.com/photo-1759229874914-c1ffdb3ebd0c?auto=format&fit=crop&w=200&q=80" },
+      { id: 6,  name: "חצאית מידי",                cat: "נשים",  price: 450, img: "https://images.unsplash.com/photo-1708363390932-15e8a29c0f56?auto=format&fit=crop&w=200&q=80" },
+      { id: 7,  name: "מכנסיים רחבים",             cat: "גברים", price: 580, img: "https://images.unsplash.com/photo-1743764252757-6d62eaa6fefc?auto=format&fit=crop&w=200&q=80" },
+      { id: 8,  name: "אוברשירט מובנה",            cat: "גברים", price: 650, img: "https://images.unsplash.com/photo-1677131618941-1888022e9ba8?auto=format&fit=crop&w=200&q=80" },
+      { id: 9,  name: "חולצת כותנה עם כפתורים",    cat: "גברים", price: 380, img: "https://images.unsplash.com/photo-1627686011747-74adda3d2343?auto=format&fit=crop&w=200&q=80" },
+      { id: 10, name: "מעיל כותנה ארוך",           cat: "גברים", price: 990, img: "https://images.unsplash.com/photo-1619603364937-8d7af41ef206?auto=format&fit=crop&w=200&q=80" },
+      { id: 11, name: "סוודר צמר עבה",             cat: "גברים", price: 480, img: "https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?auto=format&fit=crop&w=200&q=80" },
+      { id: 12, name: "גולף צמר רך",               cat: "גברים", price: 420, img: "https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=200&q=80" },
+    ];
+
+    (function() {
+      const trigger = document.getElementById('search-trigger');
+      const overlay = document.getElementById('search-overlay');
+      const input   = document.getElementById('search-input');
+      const results = document.getElementById('search-results');
+      const hint    = document.getElementById('search-hint');
+      const closeBtn = document.getElementById('search-close');
+      if (!trigger || !overlay) return;
+
+      function openSearch(e) {
+        if (e) e.preventDefault();
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => input.focus(), 60);
+      }
+      function closeSearch() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        input.value = '';
+        results.innerHTML = '';
+        hint.style.display = '';
+      }
+      trigger.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSearch(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); });
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim();
+        if (q.length < 2) { results.innerHTML = ''; hint.style.display = ''; return; }
+        hint.style.display = 'none';
+        const matches = NORDE_PRODUCTS.filter(p => p.name.includes(q) || p.cat.includes(q));
+        if (!matches.length) {
+          results.innerHTML = '<div class="search-empty">לא נמצאו תוצאות עבור "' + q + '"</div>';
+          return;
+        }
+        results.innerHTML = matches.map(p => `
+          <a class="search-result" href="product.html?id=${p.id}">
+            <img src="${p.img}" alt="${p.name}" />
+            <div class="search-result-info">
+              <div class="search-result-name">${p.name}</div>
+              <div class="search-result-cat">${p.cat}</div>
+            </div>
+            <div class="search-result-price">₪ ${p.price}</div>
+          </a>
+        `).join('');
+      });
+    })();
+  </script>
+
+</body>
+</html>

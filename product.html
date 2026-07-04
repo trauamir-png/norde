@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDE — מוצר</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black: #0A0A0A; --white: #FFFFFF; --off-white: #F7F6F3;
+      --gray: #888888; --light: #E8E6E1; --gold: #B8976A;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Heebo', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--off-white); color: var(--black); font-family: var(--sans); font-weight: 300; direction: rtl; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(247,246,243,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--light);
+    }
+    .nav-logo { font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: 6px; text-decoration: none; color: var(--black); direction: ltr; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 13px; text-decoration: none; color: var(--black); opacity: 0.7; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-icons { display: flex; gap: 22px; align-items: center; }
+    .nav-icons a { display: flex; line-height: 0; } .nav-icons svg { width: 20px; height: 20px; stroke: var(--black); fill: none; cursor: pointer; }
+    .cart-icon-wrap { position: relative; cursor: pointer; } .wish-icon-wrap { position: relative; cursor: pointer; } .wish-badge { position: absolute; top: -7px; left: -7px; background: var(--gold); color: var(--white); font-size: 9px; font-family: var(--sans); width: 16px; height: 16px; border-radius: 50%; display: none; align-items: center; justify-content: center; } .wish-badge.show { display: flex; }
+    .cart-badge {
+      position: absolute; top: -7px; left: -7px;
+      background: var(--black); color: var(--white);
+      font-size: 9px; font-family: var(--sans);
+      width: 16px; height: 16px; border-radius: 50%;
+      display: none; align-items: center; justify-content: center;
+    }
+    .cart-badge.show { display: flex; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding: 20px 60px 0; font-size: 12px; color: var(--gray); display: flex; gap: 8px; align-items: center; }
+    .breadcrumb a { color: var(--gray); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--black); }
+    .breadcrumb span { color: var(--black); }
+
+    /* ── PRODUCT SECTION ── */
+    .product-section {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 60px;
+      padding: 36px 60px 80px;
+      direction: ltr;
+    }
+
+    /* ── IMAGE GALLERY ── */
+    .img-col { display: flex; gap: 12px; }
+
+    .thumbnails {
+      display: flex; flex-direction: column; gap: 8px;
+      width: 68px; flex-shrink: 0;
+    }
+    .thumb {
+      width: 68px; aspect-ratio: 3/4; object-fit: cover;
+      cursor: pointer; border: 1px solid transparent;
+      transition: border-color 0.25s; background: var(--light);
+    }
+    .thumb.active { border-color: var(--black); }
+    .thumb:hover { border-color: var(--gray); }
+
+    .main-img-wrap { flex: 1; position: relative; overflow: hidden; background: var(--light); }
+    .main-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.35s; aspect-ratio: 3/4; }
+    .img-badge {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--black); color: var(--white);
+      font-size: 10px; letter-spacing: 1px; padding: 5px 10px;
+    }
+    .img-badge.sale { background: var(--gold); }
+
+    /* ── INFO COLUMN ── */
+    .info-col { direction: rtl; display: flex; flex-direction: column; padding-top: 6px; }
+
+    .prod-cat {
+      font-size: 11px; letter-spacing: 2.5px; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .prod-name {
+      font-family: var(--serif); font-size: 44px; font-weight: 300;
+      line-height: 1.1; margin-bottom: 18px;
+    }
+    .prod-rating { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; cursor: pointer; width: fit-content; }
+    .prod-rating .stars { color: var(--gold); font-size: 15px; letter-spacing: 2px; }
+    .prod-rating .stars .empty { color: var(--light); }
+    .prod-rating .rating-count { font-size: 12px; color: var(--gray); text-decoration: underline; text-underline-offset: 3px; }
+    .prod-rating:hover .rating-count { color: var(--black); }
+
+    .prod-price { font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+    .prod-price .old { font-size: 16px; text-decoration: line-through; color: var(--gray); margin-right: 10px; }
+    .prod-material { font-size: 12px; color: var(--gray); letter-spacing: 0.5px; margin-bottom: 28px; }
+
+    .divider { height: 1px; background: var(--light); margin: 24px 0; }
+
+    /* Colors */
+    .option-block { margin-bottom: 22px; }
+    .option-label {
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gray); margin-bottom: 12px; display: flex; gap: 6px;
+    }
+    .option-label strong { color: var(--black); font-weight: 400; }
+
+    .colors { display: flex; gap: 10px; }
+    .color-dot {
+      width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.2s;
+      outline: 2px solid transparent; outline-offset: 2px;
+      position: relative;
+    }
+    .color-dot.active { outline-color: var(--black); }
+    .color-dot:hover { transform: scale(1.1); }
+
+    /* Sizes */
+    .sizes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .size-btn {
+      min-width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--light); background: var(--white);
+      font-family: var(--sans); font-size: 12px; cursor: pointer;
+      transition: all 0.2s; color: var(--black); letter-spacing: 0.5px;
+    }
+    .size-btn:hover { border-color: var(--black); }
+    .size-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+    .size-btn.na { opacity: 0.28; cursor: not-allowed; text-decoration: line-through; }
+    .size-btn.na:hover { border-color: var(--light); }
+
+    .size-guide-link {
+      font-size: 11px; color: var(--gray); text-decoration: underline;
+      cursor: pointer; background: none; border: none;
+      font-family: var(--sans); transition: color 0.2s;
+    }
+    .size-guide-link:hover { color: var(--black); }
+
+    /* CTAs */
+    .cta-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .btn-add {
+      width: 100%; padding: 18px; background: var(--black); color: var(--white);
+      font-family: var(--sans); font-size: 12px; letter-spacing: 2px;
+      border: none; cursor: pointer; transition: background 0.3s;
+    }
+    .btn-add:hover { background: #2a2a2a; }
+    .btn-wish {
+      width: 100%; padding: 16px; background: transparent; color: var(--black);
+      font-family: var(--sans); font-size: 12px; letter-spacing: 1px;
+      border: 1px solid var(--light); cursor: pointer;
+      transition: border-color 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-wish:hover { border-color: var(--black); }
+    .btn-wish svg { width: 15px; height: 15px; stroke: var(--black); fill: none; }
+    .btn-wish.wished svg { fill: var(--black); }
+
+    /* Accordion */
+    .accordion { border-top: 1px solid var(--light); }
+    .acc-item { border-bottom: 1px solid var(--light); }
+    .acc-trigger {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 0; background: none; border: none; cursor: pointer;
+      font-family: var(--sans); font-size: 12px; letter-spacing: 1px;
+      color: var(--black); text-align: right;
+    }
+    .acc-icon { font-size: 20px; font-weight: 200; transition: transform 0.3s; line-height: 1; }
+    .acc-trigger.open .acc-icon { transform: rotate(45deg); }
+    .acc-body {
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+    }
+    .acc-body.open { max-height: 300px; }
+    .acc-inner { padding-bottom: 20px; font-size: 13px; line-height: 1.9; color: var(--gray); }
+
+    /* ── RELATED ── */
+    .related { padding: 64px 60px 80px; border-top: 1px solid var(--light); }
+    .related-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 36px; }
+    .related-title { font-family: var(--serif); font-size: 34px; font-weight: 300; }
+    .related-all { font-size: 12px; color: var(--gray); text-decoration: none; border-bottom: 1px solid var(--light); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .related-all:hover { color: var(--black); border-color: var(--black); }
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .product-card { cursor: pointer; text-decoration: none; color: inherit; display: block; }
+    .product-img-wrap { position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--light); margin-bottom: 14px; }
+    .product-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .product-img-hover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s; }
+    .product-card:hover .product-img { transform: scale(1.04); }
+    .product-card:hover .product-img-hover { opacity: 1; }
+    .product-badge { position: absolute; top: 14px; right: 14px; background: var(--black); color: var(--white); font-size: 10px; letter-spacing: 1px; padding: 5px 10px; }
+    .product-badge.sale { background: var(--gold); }
+    .product-category { font-size: 10px; letter-spacing: 1.5px; color: var(--gray); margin-bottom: 5px; text-transform: uppercase; }
+    .product-name { font-family: var(--serif); font-size: 18px; font-weight: 400; margin-bottom: 6px; }
+    .product-price { font-size: 13px; }
+    .product-price .old { text-decoration: line-through; color: var(--gray); margin-left: 8px; font-size: 12px; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { padding: 64px 60px 80px; border-top: 1px solid var(--light); }
+    .reviews-header { display: flex; justify-content: space-between; gap: 60px; flex-wrap: wrap; margin-bottom: 44px; }
+    .reviews-title { font-family: var(--serif); font-size: 34px; font-weight: 300; margin-bottom: 6px; }
+    .reviews-subtitle { font-size: 12px; color: var(--gray); }
+
+    .reviews-summary { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+    .summary-score { text-align: center; }
+    .summary-score .big-num { font-family: var(--serif); font-size: 56px; font-weight: 300; line-height: 1; }
+    .summary-score .stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin: 8px 0 4px; }
+    .summary-score .stars .empty { color: var(--light); }
+    .summary-score .summary-count { font-size: 11px; color: var(--gray); }
+
+    .rating-bars { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
+    .rating-bar-row { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--gray); }
+    .rating-bar-row .bar-label { width: 52px; flex-shrink: 0; }
+    .rating-bar-track { flex: 1; height: 6px; background: var(--light); position: relative; overflow: hidden; }
+    .rating-bar-fill { position: absolute; top: 0; right: 0; height: 100%; background: var(--gold); }
+    .rating-bar-row .bar-count { width: 20px; flex-shrink: 0; text-align: left; }
+
+    .reviews-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 40px; }
+    .review-card { border-top: 1px solid var(--light); padding-top: 22px; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .review-card .stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+    .review-card .stars .empty { color: var(--light); }
+    .review-verified { font-size: 10px; color: var(--gray); letter-spacing: 0.5px; }
+    .review-text { font-size: 13.5px; line-height: 1.8; color: var(--black); margin-bottom: 12px; }
+    .review-meta { font-size: 11px; color: var(--gray); }
+    .review-meta strong { color: var(--black); font-weight: 400; }
+
+    .reviews-more-wrap { text-align: center; margin-top: 40px; }
+    .btn-more-reviews {
+      background: none; border: 1px solid var(--light); padding: 14px 34px;
+      font-family: var(--sans); font-size: 12px; letter-spacing: 1px;
+      cursor: pointer; transition: border-color 0.2s; color: var(--black);
+    }
+    .btn-more-reviews:hover { border-color: var(--black); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--black); color: var(--white);
+      padding: 14px 28px; font-size: 12px; letter-spacing: 1px;
+      transition: transform 0.4s ease; z-index: 999; pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: #b03030; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-5px)} 40%,80%{transform:translateX(5px)} }
+    .sizes.shake { animation: shake 0.35s ease; }
+    .sizes.shake .size-btn:not(.na) { border-color: #b03030; color: #b03030; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: var(--white); padding: 60px 60px 36px; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; margin-top: 50px; }
+    .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .footer-logo { font-family: var(--serif); font-size: 22px; letter-spacing: 5px; direction: ltr; }
+    .footer-legal-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+    .footer-legal-links a { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-legal-links a:hover { color: rgba(255,255,255,0.8); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav, .breadcrumb { padding-right: 20px; padding-left: 20px; }
+      .nav-links { display: none; }
+      .product-section { grid-template-columns: 1fr; gap: 32px; padding: 24px 20px 60px; direction: rtl; }
+      .related { padding: 40px 20px 60px; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .prod-name { font-size: 34px; }
+      .reviews-section { padding: 40px 20px 60px; }
+      .reviews-header { flex-direction: column; gap: 24px; }
+      .reviews-list { grid-template-columns: 1fr; }
+    }
+    /* ── COOKIE BANNER ── */
+    .cookie-banner {
+      position: fixed; bottom: 0; right: 0; left: 0; z-index: 200;
+      background: var(--black); color: var(--white);
+      padding: 22px 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      transform: translateY(100%); transition: transform 0.5s ease;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+    }
+    .cookie-banner.show { transform: translateY(0); }
+    .cookie-text { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+    .cookie-text a { color: var(--white); text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+    .cookie-btn { font-size: 12px; letter-spacing: 1px; padding: 12px 26px; cursor: pointer; border: none; font-family: var(--sans); transition: background 0.3s, opacity 0.3s; white-space: nowrap; }
+    .cookie-btn-accept { background: var(--white); color: var(--black); }
+    .cookie-btn-accept:hover { background: var(--light); }
+    .cookie-btn-decline { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); }
+    .cookie-btn-decline:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+    @media (max-width: 900px) {
+      .cookie-banner { flex-direction: column; align-items: flex-start; padding: 20px 24px; gap: 16px; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
+    /* ── SEARCH OVERLAY ── */
+    .search-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(10,10,10,0.6); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 90px 24px;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s;
+    }
+    .search-overlay.open { opacity: 1; visibility: visible; }
+    .search-panel {
+      background: var(--off-white); width: 100%; max-width: 640px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      transform: translateY(-16px); transition: transform 0.3s;
+      max-height: 78vh; display: flex; flex-direction: column;
+    }
+    .search-overlay.open .search-panel { transform: translateY(0); }
+    .search-input-wrap { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid var(--light); }
+    .search-icon-lg { width: 20px; height: 20px; stroke: var(--gray); fill: none; flex-shrink: 0; }
+    .search-input { flex: 1; border: none; outline: none; background: transparent; font-family: var(--sans); font-size: 16px; color: var(--black); }
+    .search-input::placeholder { color: var(--gray); }
+    .search-close { border: none; background: transparent; cursor: pointer; font-size: 16px; color: var(--gray); padding: 4px; line-height: 1; }
+    .search-close:hover { color: var(--black); }
+    .search-hint { font-size: 12px; color: var(--gray); padding: 18px 20px; text-align: center; }
+    .search-results { overflow-y: auto; }
+    .search-result { display: flex; align-items: center; gap: 16px; padding: 14px 20px; cursor: pointer; transition: background 0.15s; text-decoration: none; color: var(--black); }
+    .search-result:hover { background: var(--white); }
+    .search-result img { width: 52px; height: 66px; object-fit: cover; flex-shrink: 0; }
+    .search-result-info { flex: 1; }
+    .search-result-name { font-family: var(--serif); font-size: 15px; margin-bottom: 4px; }
+    .search-result-cat { font-size: 11px; color: var(--gray); }
+    .search-result-price { font-family: var(--serif); font-size: 14px; color: var(--gold); white-space: nowrap; }
+    .search-empty { padding: 40px 20px; text-align: center; font-size: 13px; color: var(--gray); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">NORDE</a>
+    <ul class="nav-links">
+      <li><a href="shop.html?cat=women">נשים</a></li>
+      <li><a href="shop.html?cat=men">גברים</a></li>
+      <li><a href="shop.html?cat=new">חדש</a></li>
+      <li><a href="shop.html?cat=sale">מבצע</a></li>
+      <li><a href="about.html">אודות</a></li>
+    </ul>
+    <div class="nav-icons">
+      <svg id="search-trigger" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <a href="login.html"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a><a href="wishlist.html" class="wish-icon-wrap"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="wish-badge" id="wish-badge"></span></a>
+      <a href="cart.html" class="cart-icon-wrap">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="nav-badge"></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">ראשי</a>
+    <span>›</span>
+    <a href="shop.html" id="bc-cat">כל הפריטים</a>
+    <span>›</span>
+    <span id="bc-name">מוצר</span>
+  </div>
+
+  <!-- PRODUCT SECTION -->
+  <section class="product-section">
+
+    <!-- IMAGE GALLERY -->
+    <div class="img-col">
+      <div class="thumbnails" id="thumbnails"></div>
+      <div class="main-img-wrap">
+        <img class="main-img" id="main-img" src="" alt="" />
+        <span class="img-badge" id="main-badge" style="display:none"></span>
+      </div>
+    </div>
+
+    <!-- PRODUCT INFO -->
+    <div class="info-col">
+      <p class="prod-cat" id="p-cat"></p>
+      <h1 class="prod-name" id="p-name"></h1>
+      <div class="prod-rating" id="p-rating"></div>
+      <p class="prod-price" id="p-price"></p>
+      <p class="prod-material" id="p-material"></p>
+
+      <div class="divider"></div>
+
+      <!-- Colors -->
+      <div class="option-block">
+        <p class="option-label">צבע: <strong id="color-label"></strong></p>
+        <div class="colors" id="colors"></div>
+      </div>
+
+      <!-- Sizes -->
+      <div class="option-block">
+        <p class="option-label">מידה: <strong id="size-label">בחר מידה</strong></p>
+        <div class="sizes" id="sizes"></div>
+        <a href="size-guide.html" class="size-guide-link">מדריך מידות ↗</a>
+      </div>
+
+      <!-- CTAs -->
+      <div class="cta-wrap">
+        <button class="btn-add" id="btn-add">הוסף לעגלה</button>
+        <button class="btn-wish" id="btn-wish">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>שמור לרשימת המשאלות</span>
+        </button>
+      </div>
+
+      <!-- Accordion -->
+      <div class="accordion">
+        <div class="acc-item">
+          <button class="acc-trigger" data-acc="desc">
+            <span>תיאור המוצר</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body" id="acc-desc">
+            <div class="acc-inner" id="p-desc"></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-trigger" data-acc="care">
+            <span>בד וטיפול</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body" id="acc-care">
+            <div class="acc-inner" id="p-care"></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-trigger" data-acc="ship">
+            <span>משלוח והחזרות</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-body" id="acc-ship">
+            <div class="acc-inner">
+              משלוח חינם בהזמנות מעל ₪300.<br>
+              משלוח רגיל 3–5 ימי עסקים — ₪29.<br>
+              משלוח אקספרס 1–2 ימים — ₪49.<br><br>
+              החזרות חינם עד 30 יום מיום הקנייה.<br>
+              הפריט חייב להיות עם תגית ולא שומש.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section" id="reviews-section">
+    <div class="reviews-header">
+      <div>
+        <h2 class="reviews-title">ביקורות לקוחות</h2>
+        <p class="reviews-subtitle" id="reviews-count-title"></p>
+      </div>
+      <div class="reviews-summary">
+        <div class="summary-score">
+          <div class="big-num" id="summary-big-num"></div>
+          <div class="stars" id="summary-stars"></div>
+          <div class="summary-count" id="summary-count"></div>
+        </div>
+        <div class="rating-bars" id="rating-bars"></div>
+      </div>
+    </div>
+    <div class="reviews-list" id="reviews-list"></div>
+    <div class="reviews-more-wrap">
+      <button class="btn-more-reviews" id="btn-more-reviews">טען עוד ביקורות</button>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="related">
+    <div class="related-header">
+      <h2 class="related-title">אולי יעניין אותך גם</h2>
+      <a href="shop.html" class="related-all" id="related-all">לכל הפריטים ←</a>
+    </div>
+    <div class="related-grid" id="related-grid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-legal-links">
+      <a href="privacy-policy.html">מדיניות פרטיות</a>
+      <a href="terms.html">תקנון אתר</a>
+      <a href="accessibility.html">הצהרת נגישות</a>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 NORDE. כל הזכויות שמורות.</p>
+      <div class="footer-logo">NORDE</div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id:1, category:"נשים", catKey:"women", name:"חולצת פשתן מינימלית",
+        price:420, oldPrice:null, badge:"חדש",
+        imgs:[
+          "https://images.unsplash.com/photo-1594597881755-c9cc88d21552?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1612485842581-0dce50d5268f?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1713881676551-b16f22ce4719?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שמנת",hex:"#F0ECE3"},{name:"קאמל",hex:"#C4A882"},{name:"שחור",hex:"#1C1C1C"}],
+        sizes:["XS","S","M","L","XL"], naSize:["XS"],
+        material:"100% פשתן טבעי · SS 2026",
+        desc:"חולצה בגזרה מינימלית ונקייה, עשויה פשתן טבעי רך. פרטי גמר איכותיים, חפתים מקופלים ועיצוב ישיר שמדבר בעד עצמו.",
+        care:"כביסה עדינה 30° · ייבוש טבעי · גיהוץ עדין"
+      },
+      { id:2, category:"נשים", catKey:"women", name:"שמלת סליפ משי",
+        price:490, oldPrice:720, badge:"מבצע",
+        imgs:[
+          "https://images.unsplash.com/photo-1594739033447-80ab21e24b4c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1770294759013-a5784266a817?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1679025907388-30694aebf154?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שמנת",hex:"#EDE8DC"},{name:"ורוד עתיק",hex:"#D4A5A5"},{name:"שחור",hex:"#1C1C1C"}],
+        sizes:["XS","S","M","L"], naSize:[],
+        material:"95% משי טבעי · 5% ספנדקס · SS 2026",
+        desc:"שמלת סליפ קלאסית בבד משי עם נפילה עדינה. עיצוב נצחי שעובר בין ערב לבין ועידה בקלות.",
+        care:"ניקוי יבש מומלץ · שמירה על קולב · לא לפיתול"
+      },
+      { id:3, category:"נשים", catKey:"women", name:"מכנסי קרפ רחבים",
+        price:520, oldPrice:null, badge:null,
+        imgs:[
+          "https://images.unsplash.com/photo-1765044006785-4b25587747c1?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1627130680454-62593ccd034f?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1580651214613-f4692d6d138f?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שחור",hex:"#1C1C1C"},{name:"אפור",hex:"#888888"},{name:"שמנת",hex:"#EDE8DC"}],
+        sizes:["XS","S","M","L","XL"], naSize:[],
+        material:"100% קרפ ויסקוזה · SS 2026",
+        desc:"מכנסיים רחבים בבד קרפ נופל. רצועה גמישה ושלוש כיסים. מושלמים לשכבות ולעיצוב מינימלי.",
+        care:"כביסה עדינה 30° · ייבוש שטוח · לא ייבוש במייבש"
+      },
+      { id:4, category:"נשים", catKey:"women", name:"ג'קט מובנה",
+        price:890, oldPrice:null, badge:null,
+        imgs:[
+          "https://images.unsplash.com/photo-1590399830217-8db7489f911e?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1747815065172-a3234582223e?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1747817230326-acb50b5cb9bf?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שמנת",hex:"#EDE8DC"},{name:"בז'",hex:"#C8B89A"},{name:"שחור",hex:"#1C1C1C"}],
+        sizes:["XS","S","M","L"], naSize:["XS"],
+        material:"60% צמר · 40% פוליאסטר · AW 2026",
+        desc:"ג'קט מובנה בגזרה קלאסית עם פינוקי גמר ייחודיים. כפתורי קוקוס ובטנה מלאה. מתאים לעסקים ואירועים.",
+        care:"ניקוי יבש בלבד · שמירה על קולב מעוצב"
+      },
+      { id:5, category:"נשים", catKey:"women", name:"סריג צמר רך",
+        price:480, oldPrice:null, badge:"חדש",
+        imgs:[
+          "https://images.unsplash.com/photo-1759229874914-c1ffdb3ebd0c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1759229874709-a8d0de083b91?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1641642231157-0849081598a2?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שמנת",hex:"#F0ECE3"},{name:"פודרה",hex:"#E8C5B5"},{name:"אפור חם",hex:"#9E9289"}],
+        sizes:["XS","S","M","L","XL"], naSize:[],
+        material:"100% צמר מרינו · AW 2026",
+        desc:"סריג מרינו רך ב-100%, ללא גירוד. גזרה relaxed עם נפחות מבוקרת. מושלם לסתיו וחורף.",
+        care:"כביסה עדינה 30° · ייבוש שטוח · לא לפיתול"
+      },
+      { id:6, category:"נשים", catKey:"women", name:"חצאית מידי",
+        price:450, oldPrice:null, badge:null,
+        imgs:[
+          "https://images.unsplash.com/photo-1708363390932-15e8a29c0f56?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1714207427812-ef765d0e6a4c?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1708363390847-b4af54f45273?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שחור",hex:"#1C1C1C"},{name:"חול",hex:"#C9B99A"},{name:"חמרה",hex:"#8B6954"}],
+        sizes:["XS","S","M","L"], naSize:[],
+        material:"98% ויסקוזה · 2% אלסטן · SS 2026",
+        desc:"חצאית מידי בקו A מעודן. גומי רחב בגב ואורך קדמי. קלה, נושמת ומולטי-סיזנל.",
+        care:"כביסה עדינה 30° · ייבוש טבעי"
+      },
+      { id:7, category:"גברים", catKey:"men", name:"מכנסיים רחבים",
+        price:580, oldPrice:null, badge:null,
+        imgs:[
+          "https://images.unsplash.com/photo-1743764252757-6d62eaa6fefc?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1743764252758-3935c61bcdbd?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1632282005753-29f80ed13c93?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שחור",hex:"#1C1C1C"},{name:"אפור כהה",hex:"#555555"},{name:"חול",hex:"#C9B99A"}],
+        sizes:["S","M","L","XL"], naSize:[],
+        material:"100% כותנה אורגנית · SS 2026",
+        desc:"מכנסיים רחבים בגזרה straight. חפצת קדמית כפולה, שני כיסים צדדיים וכיס אחורי. איזון מושלם בין נוח לעיצובי.",
+        care:"כביסה 40° · ייבוש מייבש טמפ' נמוכה · גיהוץ"
+      },
+      { id:8, category:"גברים", catKey:"men", name:"אוברשירט מובנה",
+        price:650, oldPrice:null, badge:"חדש",
+        imgs:[
+          "https://images.unsplash.com/photo-1677131618941-1888022e9ba8?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1719417657786-032541528328?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1603252109612-24fa03d145c8?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שמנת",hex:"#EDE8DC"},{name:"ירוק עמוק",hex:"#3D5A4E"},{name:"שחור",hex:"#1C1C1C"}],
+        sizes:["S","M","L","XL"], naSize:[],
+        material:"100% כותנה שחר פרימיום · SS 2026",
+        desc:"אוברשירט בגזרה box ישרה. כפתורי צדף, חפתים כפולים ופרטי גמר מושקעים. ללבישה פתוחה מעל חולצה או כשכבה.",
+        care:"כביסה 30° · ייבוש טבעי · גיהוץ עדין"
+      },
+      { id:9, category:"גברים", catKey:"men", name:"חולצת כותנה עם כפתורים",
+        price:380, oldPrice:null, badge:null,
+        imgs:[
+          "https://images.unsplash.com/photo-1627686011747-74adda3d2343?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1696452044585-c6a9389d0c6b?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1621773881532-fe65715b5137?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"לבן",hex:"#F9F7F4"},{name:"אוף-וויט",hex:"#EDE8DC"},{name:"שחור",hex:"#1C1C1C"}],
+        sizes:["S","M","L","XL","XXL"], naSize:[],
+        material:"100% כותנה מצרית · SS 2026",
+        desc:"חולצת כפתורים קלאסית בגזרה straight. צווארון ישר, שרוולים ארוכים עם חפתי כפתור כפול.",
+        care:"כביסה 40° · גיהוץ מומלץ · ייבוש מייבש"
+      },
+      { id:10, category:"גברים", catKey:"men", name:"מעיל כותנה ארוך",
+        price:990, oldPrice:null, badge:null,
+        imgs:[
+          "https://images.unsplash.com/photo-1619603364937-8d7af41ef206?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1619603364904-c0498317e145?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1715090364409-161e8dd5ab8e?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שחור",hex:"#1C1C1C"},{name:"קאמל",hex:"#C4A882"},{name:"חאקי",hex:"#6B6B4F"}],
+        sizes:["S","M","L","XL"], naSize:["XL"],
+        material:"80% כותנה · 20% פוליאמיד · AW 2026",
+        desc:"מעיל ארוך mid-season בבד כותנה עבה. 4 כיסים חיצוניים, סגירת כפתורים כפולה. גזרה oversize אלגנטית.",
+        care:"ניקוי יבש מומלץ · שמירה על קולב"
+      },
+      { id:11, category:"גברים", catKey:"men", name:"סוודר צמר עבה",
+        price:480, oldPrice:null, badge:"חדש",
+        imgs:[
+          "https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1686704814231-ef0474eea7f7?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1611312449297-a69dc9c3987b?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שחור",hex:"#1C1C1C"},{name:"אפור",hex:"#888888"},{name:"נייבי",hex:"#2C3E6B"}],
+        sizes:["S","M","L","XL"], naSize:[],
+        material:"100% צמר מרינו עבה · AW 2026",
+        desc:"סוודר מרינו כבד לחורף. שרוולים ארוכים, צוואר עגול ושוליים rib. חמימות מקסימלית עם מינימום נפח.",
+        care:"כביסה עדינה 30° · ייבוש שטוח בלבד"
+      },
+      { id:12, category:"גברים", catKey:"men", name:"גולף צמר רך",
+        price:420, oldPrice:null, badge:null,
+        imgs:[
+          "https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1581376781398-c9a4e7345185?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1517940310602-26535839fe84?auto=format&fit=crop&w=900&q=80"
+        ],
+        colors:[{name:"שמנת",hex:"#F0ECE3"},{name:"אפור חם",hex:"#9E9289"},{name:"חרדל",hex:"#C9A44A"}],
+        sizes:["S","M","L","XL"], naSize:[],
+        material:"85% צמר · 15% קשמיר · AW 2026",
+        desc:"גולף בשילוב צמר-קשמיר. גזרה slim עם שרוולים ארוכים. מרגיש כמו עטיפה חמה ונעימה.",
+        care:"כביסה עדינה 30° · ייבוש שטוח · לא מייבש"
+      }
+    ];
+
+    // ── Load product ──
+    const params  = new URLSearchParams(window.location.search);
+    const id      = parseInt(params.get('id')) || 1;
+    const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+
+    document.title = `NORDE — ${product.name}`;
+
+    // Breadcrumb
+    const bcCat = document.getElementById('bc-cat');
+    bcCat.textContent = product.category;
+    bcCat.href = `shop.html?cat=${product.catKey}`;
+    document.getElementById('bc-name').textContent = product.name;
+
+    // Price
+    const priceEl = document.getElementById('p-price');
+    if (product.oldPrice) {
+      priceEl.innerHTML = `<span class="old">₪ ${product.oldPrice.toLocaleString()}</span> ₪ ${product.price.toLocaleString()}`;
+    } else {
+      priceEl.textContent = `₪ ${product.price.toLocaleString()}`;
+    }
+
+    // Badge
+    const badge = document.getElementById('main-badge');
+    if (product.badge) {
+      badge.textContent = product.badge;
+      badge.style.display = '';
+      if (product.badge === 'מבצע') badge.classList.add('sale');
+    }
+
+    document.getElementById('p-cat').textContent     = product.category;
+    document.getElementById('p-name').textContent    = product.name;
+    document.getElementById('p-material').textContent = product.material;
+    document.getElementById('p-desc').textContent    = product.desc;
+    document.getElementById('p-care').textContent    = product.care;
+
+    // Thumbnails + main image
+    const thumbsEl  = document.getElementById('thumbnails');
+    const mainImg   = document.getElementById('main-img');
+    mainImg.src = product.imgs[0];
+    mainImg.alt = product.name;
+
+    product.imgs.forEach((src, i) => {
+      const img = document.createElement('img');
+      img.className = 'thumb' + (i === 0 ? ' active' : '');
+      img.src = src; img.alt = product.name;
+      img.addEventListener('click', () => {
+        mainImg.style.opacity = '0';
+        setTimeout(() => { mainImg.src = src; mainImg.style.opacity = '1'; }, 200);
+        thumbsEl.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+        img.classList.add('active');
+      });
+      thumbsEl.appendChild(img);
+    });
+
+    // Colors
+    let activeColor = product.colors[0].name;
+    document.getElementById('color-label').textContent = activeColor;
+    const colorsEl = document.getElementById('colors');
+    product.colors.forEach(c => {
+      const dot = document.createElement('div');
+      dot.className = 'color-dot' + (c === product.colors[0] ? ' active' : '');
+      dot.style.background = c.hex;
+      dot.title = c.name;
+      dot.style.border = c.hex === '#F9F7F4' || c.hex === '#F0ECE3' || c.hex === '#EDE8DC'
+        ? '2px solid #ccc' : '2px solid transparent';
+      dot.addEventListener('click', () => {
+        colorsEl.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        activeColor = c.name;
+        document.getElementById('color-label').textContent = c.name;
+      });
+      colorsEl.appendChild(dot);
+    });
+
+    // Sizes
+    let activeSize = null;
+    const sizeLabelEl = document.getElementById('size-label');
+    const sizesEl = document.getElementById('sizes');
+    product.sizes.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = 'size-btn' + (product.naSize.includes(s) ? ' na' : '');
+      btn.textContent = s;
+      if (!product.naSize.includes(s)) {
+        btn.addEventListener('click', () => {
+          sizesEl.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeSize = s;
+          sizeLabelEl.textContent = s;
+        });
+      }
+      sizesEl.appendChild(btn);
+    });
+
+    // Toast helper
+    function showToast(msg, isError) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.toggle('error', !!isError);
+      toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Add to cart
+    document.getElementById('btn-add').addEventListener('click', () => {
+      if (!activeSize) {
+        sizesEl.classList.add('shake');
+        sizesEl.addEventListener('animationend', () => sizesEl.classList.remove('shake'), { once: true });
+        showToast('יש לבחור מידה לפני הוספה לעגלה', true);
+        return;
+      }
+      const activeColorObj = product.colors.find(c => c.name === activeColor) || product.colors[0];
+      const cart = JSON.parse(localStorage.getItem('norde_cart') || '[]');
+      const catLabel = product.catKey === 'women' ? 'נשים' : 'גברים';
+      const existIdx = cart.findIndex(i => i.id === product.id && i.size === activeSize && i.colorHex === activeColorObj.hex);
+      if (existIdx > -1) {
+        cart[existIdx].qty += 1;
+      } else {
+        cart.push({
+          id:       product.id,
+          name:     product.name,
+          catLabel: catLabel,
+          price:    product.price,
+          oldPrice: product.oldPrice || null,
+          size:     activeSize,
+          color:    activeColorObj.name,
+          colorHex: activeColorObj.hex,
+          img:      product.imgs[0],
+          qty:      1
+        });
+      }
+      localStorage.setItem('norde_cart', JSON.stringify(cart));
+      updateNavBadge();
+      showToast('הפריט נוסף לעגלה ✓');
+    });
+
+    function updateNavBadge() {
+      const cart = JSON.parse(localStorage.getItem('norde_cart') || '[]');
+      const n = cart.reduce((s, i) => s + i.qty, 0);
+      const badge = document.getElementById('nav-badge');
+      if (n > 0) { badge.textContent = n; badge.classList.add('show'); }
+      else badge.classList.remove('show');
+      const wn = JSON.parse(localStorage.getItem('norde_wishlist') || '[]').length;
+      const wbadge = document.getElementById('wish-badge');
+      if (wbadge) { if (wn > 0) { wbadge.textContent = wn; wbadge.classList.add('show'); } else wbadge.classList.remove('show'); }
+    }
+    updateNavBadge();
+
+    // Wishlist
+    const WISH_KEY = 'norde_wishlist';
+    function getWishlist() { return JSON.parse(localStorage.getItem(WISH_KEY) || '[]'); }
+    function isWished(id) { return getWishlist().some(i => i.id === id); }
+
+    const btnWish = document.getElementById('btn-wish');
+    function syncWishBtn() {
+      const wished = isWished(product.id);
+      btnWish.classList.toggle('wished', wished);
+      btnWish.querySelector('span') && (btnWish.querySelector('span').textContent =
+        wished ? 'הוסר מרשימת המשאלות' : 'שמור לרשימת המשאלות');
+    }
+    syncWishBtn();
+
+    btnWish.addEventListener('click', () => {
+      let list = getWishlist();
+      if (isWished(product.id)) {
+        list = list.filter(i => i.id !== product.id);
+        localStorage.setItem(WISH_KEY, JSON.stringify(list));
+        syncWishBtn();
+        showToast('הוסר מרשימת המשאלות');
+      } else {
+        const catLabel = product.catKey === 'women' ? 'נשים' : 'גברים';
+        list.push({
+          id: product.id, name: product.name, catLabel,
+          price: product.price, oldPrice: product.oldPrice || null,
+          img: product.imgs[0]
+        });
+        localStorage.setItem(WISH_KEY, JSON.stringify(list));
+        syncWishBtn();
+        showToast('נשמר לרשימת המשאלות ♡');
+      }
+    });
+
+    // Accordion
+    document.querySelectorAll('.acc-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const key  = trigger.dataset.acc;
+        const body = document.getElementById('acc-' + key);
+        const isOpen = body.classList.contains('open');
+        document.querySelectorAll('.acc-body').forEach(b => b.classList.remove('open'));
+        document.querySelectorAll('.acc-trigger').forEach(t => t.classList.remove('open'));
+        if (!isOpen) { body.classList.add('open'); trigger.classList.add('open'); }
+      });
+    });
+
+    // ── Reviews (seeded demo data, consistent per product) ──
+    function mulberry32(seed) {
+      return function() {
+        seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+        let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    const REVIEW_NAMES = ["מיכל כ.","רון ב.","נועה ל.","אורי ש.","טל מ.","דנה פ.","עידן ר.","שירה ג.","יובל א.","הילה ד.","אלון ק.","ליאור נ.","מאיה ס.","גיא ט.","רותם ח.","נטע ע."];
+
+    const REVIEW_TEXTS = {
+      5: [
+        "בד איכותי ונעים ללבישה, בדיוק כמו בתמונות. המידה ישבה עליי מושלם.",
+        "הגעה מהירה, אריזה מטופלת והבד מרגיש הרבה יותר יקר ממה ששילמתי עליו.",
+        "כבר קניתי כמה פריטים מהמותג הזה ותמיד ברמה גבוהה. ממליצה בחום.",
+        "הגזרה מחמיאה והבד כמעט לא מתקמט. בדיוק מה שחיפשתי.",
+        "שירות מעולה, וההזמנה התאימה מדויק כבר בפעם הראשונה.",
+        "איכות שמורגשת מהרגע שפותחים את החבילה. בהחלט אחזור לקנות."
+      ],
+      4: [
+        "הפריט יפה ואיכותי, המידה קצת גדולה לי אז הייתי ממליצה לרדת מידה אחת.",
+        "בד נחמד ונראה כמו בתמונה, רק המשלוח לקח קצת יותר זמן ממה שציפיתי.",
+        "מרוצה בגדול, הצבע במציאות מעט שונה מהתמונה באתר אבל עדיין יפה מאוד.",
+        "נוח ללבישה ונראה טוב, יש כמה פרטי תפירה שיכלו להיות מדויקים יותר."
+      ],
+      3: [
+        "הבד סביר אבל ציפיתי ליותר בהתחשב במחיר.",
+        "הגזרה לא בדיוק מה שדמיינתי, אבל השירות מול החברה היה טוב.",
+        "פריט תקין, לא רע ולא יוצא דופן. עושה את העבודה."
+      ]
+    };
+    function textPoolForRating(rating) {
+      return REVIEW_TEXTS[rating] || REVIEW_TEXTS[Math.max(3, Math.min(5, rating))];
+    }
+
+    function generateReviews(product) {
+      const rand = mulberry32(product.id * 7919 + 13);
+      const count = 6 + Math.floor(rand() * 4); // 6–9 reviews
+      const ratingPool = [5,5,5,5,5,4,4,4,3,3,2];
+      const availSizes = product.sizes.filter(s => !product.naSize.includes(s));
+      const reviews = [];
+      let daysAgo = 3;
+      for (let i = 0; i < count; i++) {
+        const rating = ratingPool[Math.floor(rand() * ratingPool.length)];
+        const texts  = textPoolForRating(rating);
+        const text   = texts[Math.floor(rand() * texts.length)];
+        const name   = REVIEW_NAMES[Math.floor(rand() * REVIEW_NAMES.length)];
+        const size   = availSizes.length ? availSizes[Math.floor(rand() * availSizes.length)] : null;
+        daysAgo += 2 + Math.floor(rand() * 18);
+        reviews.push({ rating, text, name, size, daysAgo });
+      }
+      return reviews.sort((a, b) => a.daysAgo - b.daysAgo);
+    }
+
+    function relativeDate(daysAgo) {
+      if (daysAgo < 1)  return 'היום';
+      if (daysAgo < 2)  return 'אתמול';
+      if (daysAgo < 14) return `לפני ${daysAgo} ימים`;
+      if (daysAgo < 60) return `לפני ${Math.floor(daysAgo / 7)} שבועות`;
+      return `לפני ${Math.floor(daysAgo / 30)} חודשים`;
+    }
+
+    function starsHTML(rating) {
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        html += i <= Math.round(rating) ? '★' : '<span class="empty">★</span>';
+      }
+      return html;
+    }
+
+    const reviews    = generateReviews(product);
+    const avgRating   = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
+    const avgRounded  = Math.round(avgRating * 10) / 10;
+
+    const pRatingEl = document.getElementById('p-rating');
+    pRatingEl.innerHTML = `
+      <span class="stars">${starsHTML(avgRating)}</span>
+      <span class="rating-count">${avgRounded.toFixed(1)} · ${reviews.length} ביקורות</span>
+    `;
+    pRatingEl.addEventListener('click', () => {
+      document.getElementById('reviews-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('reviews-count-title').textContent = `${reviews.length} ביקורות`;
+    document.getElementById('summary-big-num').textContent = avgRounded.toFixed(1);
+    document.getElementById('summary-stars').innerHTML = starsHTML(avgRating);
+    document.getElementById('summary-count').textContent = `מבוסס על ${reviews.length} ביקורות`;
+
+    const dist = [0,0,0,0,0,0]; // index 1–5
+    reviews.forEach(r => dist[r.rating]++);
+    const barsEl = document.getElementById('rating-bars');
+    for (let star = 5; star >= 1; star--) {
+      const n = dist[star] || 0;
+      const pct = Math.round((n / reviews.length) * 100);
+      barsEl.innerHTML += `
+        <div class="rating-bar-row">
+          <span class="bar-label">${star} כוכבים</span>
+          <span class="rating-bar-track"><span class="rating-bar-fill" style="width:${pct}%"></span></span>
+          <span class="bar-count">${n}</span>
+        </div>`;
+    }
+
+    const reviewsListEl = document.getElementById('reviews-list');
+    const INITIAL_REVIEWS_SHOWN = 4;
+    function renderReviews(showAll) {
+      const toShow = showAll ? reviews : reviews.slice(0, INITIAL_REVIEWS_SHOWN);
+      reviewsListEl.innerHTML = toShow.map(r => `
+        <div class="review-card">
+          <div class="review-top">
+            <span class="stars">${starsHTML(r.rating)}</span>
+            <span class="review-verified">רכישה מאומתת ✓</span>
+          </div>
+          <p class="review-text">${r.text}</p>
+          <p class="review-meta"><strong>${r.name}</strong> · ${relativeDate(r.daysAgo)}${r.size ? ' · מידה שנרכשה: ' + r.size : ''}</p>
+        </div>
+      `).join('');
+    }
+    renderReviews(false);
+
+    const moreReviewsBtn = document.getElementById('btn-more-reviews');
+    if (reviews.length <= INITIAL_REVIEWS_SHOWN) {
+      moreReviewsBtn.style.display = 'none';
+    } else {
+      moreReviewsBtn.addEventListener('click', () => {
+        renderReviews(true);
+        moreReviewsBtn.style.display = 'none';
+      });
+    }
+
+    // Related products (same category, excluding current)
+    const related = PRODUCTS.filter(p => p.catKey === product.catKey && p.id !== product.id).slice(0, 4);
+    const relatedGrid = document.getElementById('related-grid');
+    document.getElementById('related-all').href = `shop.html?cat=${product.catKey}`;
+
+    related.forEach(p => {
+      relatedGrid.innerHTML += `
+        <a class="product-card" href="product.html?id=${p.id}">
+          <div class="product-img-wrap">
+            <img class="product-img" src="${p.imgs[0]}" alt="${p.name}" />
+            <img class="product-img-hover" src="${p.imgs[1]}" alt="${p.name}" />
+            ${p.badge ? `<span class="product-badge${p.badge==='מבצע'?' sale':''}">${p.badge}</span>` : ''}
+          </div>
+          <p class="product-category">${p.category}</p>
+          <h3 class="product-name">${p.name}</h3>
+          <p class="product-price">${p.oldPrice ? `<span class="old">₪ ${p.oldPrice}</span> ₪ ${p.price}` : `₪ ${p.price}`}</p>
+        </a>`;
+    });
+  </script>
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookie-banner">
+    <p class="cookie-text">
+      האתר משתמש בעוגיות כדי לשפר את חוויית הגלישה, להתאים תוכן ולנתח תנועה.
+      בהמשך הגלישה באתר אתם מסכימים לשימוש בעוגיות בהתאם ל<a href="privacy-policy.html">מדיניות הפרטיות</a> שלנו.
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-decline" onclick="nordeCookieChoice(false)">רק הכרחיות</button>
+      <button class="cookie-btn cookie-btn-accept" onclick="nordeCookieChoice(true)">קיבלתי</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const KEY = 'norde_cookie_consent';
+      const banner = document.getElementById('cookie-banner');
+      if (banner && !localStorage.getItem(KEY)) {
+        setTimeout(() => banner.classList.add('show'), 800);
+      }
+      window.nordeCookieChoice = function(accepted) {
+        localStorage.setItem(KEY, accepted ? 'accepted' : 'declined');
+        banner.classList.remove('show');
+      };
+    })();
+  </script>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-panel">
+      <div class="search-input-wrap">
+        <svg class="search-icon-lg" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="חיפוש מוצרים..." autocomplete="off" />
+        <button class="search-close" id="search-close" aria-label="סגירה">✕</button>
+      </div>
+      <p class="search-hint" id="search-hint">הקלידו לפחות 2 תווים לחיפוש — למשל "פשתן", "סוודר" או "מכנס"</p>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    const NORDE_PRODUCTS = [
+      { id: 1,  name: "חולצת פשתן מינימלית",      cat: "נשים",  price: 420, img: "https://images.unsplash.com/photo-1594597881755-c9cc88d21552?auto=format&fit=crop&w=200&q=80" },
+      { id: 2,  name: "שמלת סליפ משי",             cat: "נשים",  price: 490, img: "https://images.unsplash.com/photo-1594739033447-80ab21e24b4c?auto=format&fit=crop&w=200&q=80" },
+      { id: 3,  name: "מכנסי קרפ רחבים",           cat: "נשים",  price: 520, img: "https://images.unsplash.com/photo-1765044006785-4b25587747c1?auto=format&fit=crop&w=200&q=80" },
+      { id: 4,  name: "ג'קט מובנה",                cat: "נשים",  price: 890, img: "https://images.unsplash.com/photo-1590399830217-8db7489f911e?auto=format&fit=crop&w=200&q=80" },
+      { id: 5,  name: "סריג צמר רך",               cat: "נשים",  price: 480, img: "https://images.unsplash.com/photo-1759229874914-c1ffdb3ebd0c?auto=format&fit=crop&w=200&q=80" },
+      { id: 6,  name: "חצאית מידי",                cat: "נשים",  price: 450, img: "https://images.unsplash.com/photo-1708363390932-15e8a29c0f56?auto=format&fit=crop&w=200&q=80" },
+      { id: 7,  name: "מכנסיים רחבים",             cat: "גברים", price: 580, img: "https://images.unsplash.com/photo-1743764252757-6d62eaa6fefc?auto=format&fit=crop&w=200&q=80" },
+      { id: 8,  name: "אוברשירט מובנה",            cat: "גברים", price: 650, img: "https://images.unsplash.com/photo-1677131618941-1888022e9ba8?auto=format&fit=crop&w=200&q=80" },
+      { id: 9,  name: "חולצת כותנה עם כפתורים",    cat: "גברים", price: 380, img: "https://images.unsplash.com/photo-1627686011747-74adda3d2343?auto=format&fit=crop&w=200&q=80" },
+      { id: 10, name: "מעיל כותנה ארוך",           cat: "גברים", price: 990, img: "https://images.unsplash.com/photo-1619603364937-8d7af41ef206?auto=format&fit=crop&w=200&q=80" },
+      { id: 11, name: "סוודר צמר עבה",             cat: "גברים", price: 480, img: "https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?auto=format&fit=crop&w=200&q=80" },
+      { id: 12, name: "גולף צמר רך",               cat: "גברים", price: 420, img: "https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=200&q=80" },
+    ];
+
+    (function() {
+      const trigger = document.getElementById('search-trigger');
+      const overlay = document.getElementById('search-overlay');
+      const input   = document.getElementById('search-input');
+      const results = document.getElementById('search-results');
+      const hint    = document.getElementById('search-hint');
+      const closeBtn = document.getElementById('search-close');
+      if (!trigger || !overlay) return;
+
+      function openSearch(e) {
+        if (e) e.preventDefault();
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => input.focus(), 60);
+      }
+      function closeSearch() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        input.value = '';
+        results.innerHTML = '';
+        hint.style.display = '';
+      }
+      trigger.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSearch(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); });
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim();
+        if (q.length < 2) { results.innerHTML = ''; hint.style.display = ''; return; }
+        hint.style.display = 'none';
+        const matches = NORDE_PRODUCTS.filter(p => p.name.includes(q) || p.cat.includes(q));
+        if (!matches.length) {
+          results.innerHTML = '<div class="search-empty">לא נמצאו תוצאות עבור "' + q + '"</div>';
+          return;
+        }
+        results.innerHTML = matches.map(p => `
+          <a class="search-result" href="product.html?id=${p.id}">
+            <img src="${p.img}" alt="${p.name}" />
+            <div class="search-result-info">
+              <div class="search-result-name">${p.name}</div>
+              <div class="search-result-cat">${p.cat}</div>
+            </div>
+            <div class="search-result-price">₪ ${p.price}</div>
+          </a>
+        `).join('');
+      });
+    })();
+  </script>
+
+</body>
+</html>

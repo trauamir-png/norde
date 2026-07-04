@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDE — עגלת קניות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:     #0A0A0A;
+      --white:     #FFFFFF;
+      --off-white: #F7F6F3;
+      --gray:      #888888;
+      --light:     #E8E6E1;
+      --gold:      #B8976A;
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'Heebo', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--off-white); color: var(--black); font-family: var(--sans); font-weight: 300; direction: rtl; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(247,246,243,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--light);
+    }
+    .nav-logo {
+      font-family: var(--serif); font-size: 26px; font-weight: 400;
+      letter-spacing: 6px; text-decoration: none; color: var(--black);
+      direction: ltr;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 13px; letter-spacing: 0.5px;
+      text-decoration: none; color: var(--black);
+      opacity: 0.7; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-icons { display: flex; gap: 22px; align-items: center; }
+    .nav-icons a { display: flex; line-height: 0; } .nav-icons svg { width: 20px; height: 20px; stroke: var(--black); fill: none; cursor: pointer; }
+    .cart-icon-wrap { position: relative; cursor: pointer; } .wish-icon-wrap { position: relative; cursor: pointer; } .wish-badge { position: absolute; top: -7px; left: -7px; background: var(--gold); color: var(--white); font-size: 9px; font-family: var(--sans); width: 16px; height: 16px; border-radius: 50%; display: none; align-items: center; justify-content: center; } .wish-badge.show { display: flex; }
+    .cart-badge {
+      position: absolute; top: -7px; left: -7px;
+      background: var(--black); color: var(--white);
+      font-size: 9px; font-family: var(--sans);
+      width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      display: none;
+    }
+    .cart-badge.show { display: flex; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 110px 60px 40px;
+      border-bottom: 1px solid var(--light);
+    }
+    .page-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 12px; }
+    .page-title { font-family: var(--serif); font-size: clamp(36px, 4vw, 54px); font-weight: 300; }
+    .page-count { font-size: 13px; color: var(--gray); margin-top: 8px; }
+
+    /* ── CART LAYOUT ── */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 0;
+      min-height: 60vh;
+      align-items: start;
+    }
+
+    /* ── ITEMS COLUMN ── */
+    .cart-items { border-left: 1px solid var(--light); }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 24px;
+      padding: 32px 60px;
+      border-bottom: 1px solid var(--light);
+      align-items: start;
+    }
+    .item-img {
+      width: 120px; aspect-ratio: 3/4;
+      object-fit: cover; display: block;
+      background: var(--light);
+    }
+    .item-info { display: flex; flex-direction: column; gap: 6px; }
+    .item-category { font-size: 10px; letter-spacing: 2px; color: var(--gold); }
+    .item-name { font-family: var(--serif); font-size: 20px; font-weight: 400; }
+    .item-meta { font-size: 12px; color: var(--gray); display: flex; gap: 16px; margin-top: 4px; }
+    .item-meta span { display: flex; align-items: center; gap: 5px; }
+    .item-color-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15); display: inline-block;
+    }
+    .item-price-row { display: flex; align-items: center; gap: 20px; margin-top: 18px; }
+    .item-price { font-size: 15px; font-weight: 400; }
+    .item-price .old { text-decoration: line-through; color: var(--gray); font-size: 13px; margin-left: 6px; }
+
+    .qty-control { display: flex; align-items: center; gap: 0; }
+    .qty-btn {
+      width: 30px; height: 30px;
+      border: 1px solid var(--light); background: var(--white);
+      font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s; color: var(--black); font-family: var(--sans);
+    }
+    .qty-btn:hover { background: var(--light); }
+    .qty-num {
+      width: 38px; height: 30px;
+      border-top: 1px solid var(--light); border-bottom: 1px solid var(--light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+    }
+
+    .item-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 4px; }
+    .btn-remove {
+      background: none; border: none; cursor: pointer;
+      font-size: 11px; color: var(--gray); letter-spacing: 0.5px;
+      text-decoration: underline; text-underline-offset: 3px;
+      font-family: var(--sans); transition: color 0.2s;
+    }
+    .btn-remove:hover { color: var(--black); }
+    .item-subtotal { font-size: 14px; font-weight: 400; white-space: nowrap; }
+
+    /* ── SUMMARY COLUMN ── */
+    .cart-summary {
+      padding: 40px 44px;
+      position: sticky; top: 80px;
+    }
+    .summary-title { font-family: var(--serif); font-size: 24px; font-weight: 300; margin-bottom: 28px; }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--light);
+      font-size: 13px;
+    }
+    .summary-row:first-of-type { border-top: 1px solid var(--light); }
+    .summary-row .label { color: var(--gray); }
+    .summary-row.total {
+      border-bottom: none;
+      padding-top: 20px; margin-top: 4px;
+    }
+    .summary-row.total .label { color: var(--black); font-weight: 400; font-size: 14px; }
+    .summary-row.total .value { font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .shipping-tag {
+      font-size: 10px; letter-spacing: 1px;
+      color: var(--gold); border: 1px solid rgba(184,151,106,0.4);
+      padding: 3px 8px;
+    }
+
+    .promo-row { margin: 20px 0; }
+    .promo-input-wrap { display: flex; direction: ltr; }
+    .promo-input {
+      flex: 1; padding: 11px 16px; font-family: var(--sans); font-size: 12px;
+      border: 1px solid var(--light); border-left: none; background: var(--white);
+      outline: none; color: var(--black); direction: rtl;
+    }
+    .promo-input::placeholder { color: var(--gray); }
+    .promo-btn {
+      padding: 11px 20px; background: var(--black); color: var(--white);
+      font-family: var(--sans); font-size: 11px; letter-spacing: 1px;
+      border: none; cursor: pointer;
+    }
+
+    .btn-checkout {
+      display: block; width: 100%;
+      padding: 16px; text-align: center;
+      background: var(--black); color: var(--white);
+      font-family: var(--sans); font-size: 12px; letter-spacing: 2px;
+      border: none; cursor: pointer; text-decoration: none;
+      margin-top: 20px; transition: background 0.3s;
+    }
+    .btn-checkout:hover { background: #222; }
+
+    .btn-continue {
+      display: block; text-align: center;
+      font-size: 12px; color: var(--gray);
+      text-decoration: none; margin-top: 14px;
+      transition: color 0.2s;
+    }
+    .btn-continue:hover { color: var(--black); }
+
+    .summary-note {
+      font-size: 11px; color: var(--gray); text-align: center;
+      margin-top: 18px; line-height: 1.7;
+    }
+
+    /* ── EMPTY STATE ── */
+    .cart-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 100px 60px;
+    }
+    .empty-icon { margin-bottom: 32px; opacity: 0.2; }
+    .empty-icon svg { width: 56px; height: 56px; stroke: var(--black); fill: none; }
+    .empty-title { font-family: var(--serif); font-size: 38px; font-weight: 300; margin-bottom: 14px; }
+    .empty-sub { font-size: 14px; color: var(--gray); margin-bottom: 40px; }
+    .empty-cta {
+      display: inline-block; font-size: 12px; letter-spacing: 2px;
+      color: var(--white); background: var(--black);
+      padding: 14px 44px; text-decoration: none; transition: background 0.3s;
+    }
+    .empty-cta:hover { background: #222; }
+
+    /* ── RECOMMENDED ── */
+    .recommended { padding: 80px 60px; border-top: 1px solid var(--light); }
+    .rec-header { text-align: center; margin-bottom: 50px; }
+    .rec-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 14px; }
+    .rec-title { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-weight: 300; }
+    .rec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .rec-card { cursor: pointer; }
+    .rec-img-wrap { position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--light); margin-bottom: 14px; }
+    .rec-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .rec-img-hover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s; }
+    .rec-card:hover .rec-img { transform: scale(1.04); }
+    .rec-card:hover .rec-img-hover { opacity: 1; }
+    .rec-cat { font-size: 10px; letter-spacing: 1.5px; color: var(--gray); margin-bottom: 4px; }
+    .rec-name { font-family: var(--serif); font-size: 18px; font-weight: 400; margin-bottom: 5px; }
+    .rec-price { font-size: 13px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: var(--white); padding: 70px 60px 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+    .footer-brand { padding-right: 48px; text-align: right; }
+    .footer-brand-name { font-family: var(--serif); font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; display: block; }
+    .footer-brand-tagline { font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.4); display: block; }
+    .footer-col-title { font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { font-size: 13px; color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; text-align: center; }
+    .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+    .footer-legal-links { display: flex; justify-content: center; gap: 18px; margin-bottom: 12px; flex-wrap: wrap; }
+    .footer-legal-links a { font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-legal-links a:hover { color: rgba(255,255,255,0.8); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .page-header { padding: 90px 24px 32px; }
+      .cart-layout { grid-template-columns: 1fr; }
+      .cart-item { padding: 24px; grid-template-columns: 96px 1fr auto; gap: 16px; }
+      .item-img { width: 96px; }
+      .cart-summary { padding: 28px 24px; border-top: 1px solid var(--light); }
+      .recommended { padding: 60px 24px; }
+      .rec-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      footer { padding: 50px 24px 30px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    /* ── COOKIE BANNER ── */
+    .cookie-banner {
+      position: fixed; bottom: 0; right: 0; left: 0; z-index: 200;
+      background: var(--black); color: var(--white);
+      padding: 22px 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      transform: translateY(100%); transition: transform 0.5s ease;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+    }
+    .cookie-banner.show { transform: translateY(0); }
+    .cookie-text { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+    .cookie-text a { color: var(--white); text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+    .cookie-btn { font-size: 12px; letter-spacing: 1px; padding: 12px 26px; cursor: pointer; border: none; font-family: var(--sans); transition: background 0.3s, opacity 0.3s; white-space: nowrap; }
+    .cookie-btn-accept { background: var(--white); color: var(--black); }
+    .cookie-btn-accept:hover { background: var(--light); }
+    .cookie-btn-decline { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); }
+    .cookie-btn-decline:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+    @media (max-width: 900px) {
+      .cookie-banner { flex-direction: column; align-items: flex-start; padding: 20px 24px; gap: 16px; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
+    /* ── SEARCH OVERLAY ── */
+    .search-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(10,10,10,0.6); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 90px 24px;
+      opacity: 0; visibility: hidden; transition: opacity 0.3s;
+    }
+    .search-overlay.open { opacity: 1; visibility: visible; }
+    .search-panel {
+      background: var(--off-white); width: 100%; max-width: 640px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      transform: translateY(-16px); transition: transform 0.3s;
+      max-height: 78vh; display: flex; flex-direction: column;
+    }
+    .search-overlay.open .search-panel { transform: translateY(0); }
+    .search-input-wrap { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid var(--light); }
+    .search-icon-lg { width: 20px; height: 20px; stroke: var(--gray); fill: none; flex-shrink: 0; }
+    .search-input { flex: 1; border: none; outline: none; background: transparent; font-family: var(--sans); font-size: 16px; color: var(--black); }
+    .search-input::placeholder { color: var(--gray); }
+    .search-close { border: none; background: transparent; cursor: pointer; font-size: 16px; color: var(--gray); padding: 4px; line-height: 1; }
+    .search-close:hover { color: var(--black); }
+    .search-hint { font-size: 12px; color: var(--gray); padding: 18px 20px; text-align: center; }
+    .search-results { overflow-y: auto; }
+    .search-result { display: flex; align-items: center; gap: 16px; padding: 14px 20px; cursor: pointer; transition: background 0.15s; text-decoration: none; color: var(--black); }
+    .search-result:hover { background: var(--white); }
+    .search-result img { width: 52px; height: 66px; object-fit: cover; flex-shrink: 0; }
+    .search-result-info { flex: 1; }
+    .search-result-name { font-family: var(--serif); font-size: 15px; margin-bottom: 4px; }
+    .search-result-cat { font-size: 11px; color: var(--gray); }
+    .search-result-price { font-family: var(--serif); font-size: 14px; color: var(--gold); white-space: nowrap; }
+    .search-empty { padding: 40px 20px; text-align: center; font-size: 13px; color: var(--gray); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">NORDE</a>
+    <ul class="nav-links">
+      <li><a href="shop.html?cat=women">נשים</a></li>
+      <li><a href="shop.html?cat=men">גברים</a></li>
+      <li><a href="shop.html?cat=new">חדש</a></li>
+      <li><a href="shop.html?cat=sale">מבצע</a></li>
+      <li><a href="about.html">אודות</a></li>
+    </ul>
+    <div class="nav-icons">
+      <svg id="search-trigger" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <a href="login.html"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a><a href="wishlist.html" class="wish-icon-wrap"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="wish-badge" id="wish-badge"></span></a>
+      <a href="cart.html" class="cart-icon-wrap">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="nav-badge"></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <p class="page-label">NORDE</p>
+    <h1 class="page-title">עגלת הקניות</h1>
+    <p class="page-count" id="page-count"></p>
+  </div>
+
+  <!-- CART LAYOUT -->
+  <div class="cart-layout" id="cart-layout">
+
+    <!-- items injected by JS -->
+    <div class="cart-items" id="cart-items"></div>
+
+    <!-- SUMMARY -->
+    <aside class="cart-summary" id="cart-summary" style="display:none">
+      <h2 class="summary-title">סיכום הזמנה</h2>
+
+      <div class="summary-row">
+        <span class="label">סכום ביניים</span>
+        <span class="value" id="subtotal-val"></span>
+      </div>
+      <div class="summary-row">
+        <span class="label">משלוח</span>
+        <span class="value" id="shipping-val"></span>
+      </div>
+      <div class="summary-row total">
+        <span class="label">סה"כ לתשלום</span>
+        <span class="value" id="total-val"></span>
+      </div>
+
+      <div class="promo-row">
+        <div class="promo-input-wrap">
+          <button class="promo-btn">החל</button>
+          <input class="promo-input" type="text" placeholder="קוד קופון" />
+        </div>
+      </div>
+
+      <a href="checkout.html" class="btn-checkout">המשך לתשלום</a>
+      <a href="shop.html" class="btn-continue">← המשך בקנייה</a>
+      <p class="summary-note">משלוח חינם בהזמנות מעל ₪300<br>החזרות חינם תוך 30 יום</p>
+    </aside>
+
+  </div>
+
+  <!-- RECOMMENDED -->
+  <section class="recommended" id="recommended" style="display:none">
+    <div class="rec-header">
+      <p class="rec-label">אולי יעניין אותך</p>
+      <h2 class="rec-title">פריטים נוספים</h2>
+    </div>
+    <div class="rec-grid" id="rec-grid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">NORDE</div>
+        <div class="footer-brand-tagline">Less is everything.</div>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">קנייה</p>
+        <ul>
+          <li><a href="shop.html?cat=women">נשים</a></li>
+          <li><a href="shop.html?cat=men">גברים</a></li>
+          <li><a href="shop.html?cat=new">הגעות חדשות</a></li>
+          <li><a href="shop.html?cat=sale">מבצע</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">מידע</p>
+        <ul>
+          <li><a href="about.html">אודותינו</a></li>
+          <li><a href="sustainability.html">קיימות</a></li>
+          <li><a href="size-guide.html">מדריך מידות</a></li>
+          <li><a href="contact.html">צור קשר</a></li>
+          <li><a href="privacy-policy.html">מדיניות פרטיות</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-title">תמיכה</p>
+        <ul>
+          <li><a href="shipping-returns.html#shipping">משלוח</a></li>
+          <li><a href="shipping-returns.html#returns">החזרות</a></li>
+          <li><a href="faq.html">שאלות נפוצות</a></li>
+          <li><a href="order-tracking.html">מעקב הזמנה</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="privacy-policy.html">מדיניות פרטיות</a>
+        <a href="terms.html">תקנון אתר</a>
+        <a href="accessibility.html">הצהרת נגישות</a>
+      </div>
+      <p class="footer-copy">© 2026 NORDE. כל הזכויות שמורות.</p>
+    </div>
+  </footer>
+
+  <script>
+    const CART_KEY = 'norde_cart';
+    const FREE_SHIPPING = 300;
+
+    const CATALOG = [
+      { id:1,  catKey:"women", name:"חולצת פשתן מינימלית",   price:420, oldPrice:null, imgs:["https://images.unsplash.com/photo-1594597881755-c9cc88d21552?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1612485842581-0dce50d5268f?auto=format&fit=crop&w=600&q=80"] },
+      { id:2,  catKey:"women", name:"שמלת סליפ משי",          price:490, oldPrice:720,  imgs:["https://images.unsplash.com/photo-1594739033447-80ab21e24b4c?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1770294759013-a5784266a817?auto=format&fit=crop&w=600&q=80"] },
+      { id:3,  catKey:"women", name:"מכנסי קרפ רחבים",        price:520, oldPrice:null, imgs:["https://images.unsplash.com/photo-1765044006785-4b25587747c1?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1627130680454-62593ccd034f?auto=format&fit=crop&w=600&q=80"] },
+      { id:4,  catKey:"women", name:"ג'קט מובנה",              price:890, oldPrice:null, imgs:["https://images.unsplash.com/photo-1590399830217-8db7489f911e?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1747815065172-a3234582223e?auto=format&fit=crop&w=600&q=80"] },
+      { id:5,  catKey:"women", name:"סריג צמר רך",             price:480, oldPrice:null, imgs:["https://images.unsplash.com/photo-1759229874914-c1ffdb3ebd0c?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1759229874709-a8d0de083b91?auto=format&fit=crop&w=600&q=80"] },
+      { id:6,  catKey:"women", name:"חצאית מידי",              price:450, oldPrice:null, imgs:["https://images.unsplash.com/photo-1708363390932-15e8a29c0f56?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1714207427812-ef765d0e6a4c?auto=format&fit=crop&w=600&q=80"] },
+      { id:7,  catKey:"men",   name:"מכנסיים רחבים",           price:580, oldPrice:null, imgs:["https://images.unsplash.com/photo-1743764252757-6d62eaa6fefc?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1743764252758-3935c61bcdbd?auto=format&fit=crop&w=600&q=80"] },
+      { id:8,  catKey:"men",   name:"אוברשירט מובנה",          price:650, oldPrice:null, imgs:["https://images.unsplash.com/photo-1677131618941-1888022e9ba8?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1719417657786-032541528328?auto=format&fit=crop&w=600&q=80"] },
+      { id:9,  catKey:"men",   name:"חולצת כותנה עם כפתורים", price:380, oldPrice:null, imgs:["https://images.unsplash.com/photo-1627686011747-74adda3d2343?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1696452044585-c6a9389d0c6b?auto=format&fit=crop&w=600&q=80"] },
+      { id:10, catKey:"men",   name:"מעיל כותנה ארוך",         price:990, oldPrice:null, imgs:["https://images.unsplash.com/photo-1619603364937-8d7af41ef206?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1619603364904-c0498317e145?auto=format&fit=crop&w=600&q=80"] },
+      { id:11, catKey:"men",   name:"סוודר צמר עבה",           price:480, oldPrice:null, imgs:["https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1686704814231-ef0474eea7f7?auto=format&fit=crop&w=600&q=80"] },
+      { id:12, catKey:"men",   name:"גולף צמר רך",             price:420, oldPrice:null, imgs:["https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1581376781398-c9a4e7345185?auto=format&fit=crop&w=600&q=80"] },
+    ];
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+      catch { return []; }
+    }
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
+    function fmt(n) { return '₪ ' + n.toLocaleString('he-IL'); }
+    function totalItems(cart) { return cart.reduce((s, i) => s + i.qty, 0); }
+
+    function updateBadge(cart) {
+      const n = totalItems(cart);
+      const badge = document.getElementById('nav-badge');
+      if (n > 0) { badge.textContent = n; badge.classList.add('show'); }
+      else badge.classList.remove('show');
+      const wn = JSON.parse(localStorage.getItem('norde_wishlist') || '[]').length;
+      const wbadge = document.getElementById('wish-badge');
+      if (wbadge) { if (wn > 0) { wbadge.textContent = wn; wbadge.classList.add('show'); } else wbadge.classList.remove('show'); }
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl  = document.getElementById('cart-items');
+      const summaryEl = document.getElementById('cart-summary');
+      const recSection = document.getElementById('recommended');
+      const countEl   = document.getElementById('page-count');
+
+      updateBadge(cart);
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="cart-empty">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            </div>
+            <h2 class="empty-title">העגלה שלך ריקה</h2>
+            <p class="empty-sub">נראה שעוד לא מצאת את מה שחיפשת</p>
+            <a href="shop.html" class="empty-cta">לקולקציה המלאה</a>
+          </div>`;
+        summaryEl.style.display = 'none';
+        countEl.textContent = '';
+        renderRecommended(cart);
+        return;
+      }
+
+      const n = totalItems(cart);
+      countEl.textContent = n + ' ' + (n === 1 ? 'פריט' : 'פריטים');
+      summaryEl.style.display = 'block';
+      itemsEl.innerHTML = '';
+
+      cart.forEach((item, idx) => {
+        const linePrice = item.price * item.qty;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img class="item-img" src="${item.img}" alt="${item.name}" />
+          <div class="item-info">
+            <p class="item-category">${item.catLabel}</p>
+            <h3 class="item-name">${item.name}</h3>
+            <div class="item-meta">
+              <span>מידה: ${item.size}</span>
+              <span>
+                <span class="item-color-dot" style="background:${item.colorHex}"></span>
+                ${item.color}
+              </span>
+            </div>
+            <div class="item-price-row">
+              ${item.oldPrice ? `<span class="item-price"><span class="old">${fmt(item.oldPrice)}</span> ${fmt(item.price)}</span>` : `<span class="item-price">${fmt(item.price)}</span>`}
+              <div class="qty-control">
+                <button class="qty-btn" data-idx="${idx}" data-dir="-1">−</button>
+                <span class="qty-num">${item.qty}</span>
+                <button class="qty-btn" data-idx="${idx}" data-dir="1">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <span class="item-subtotal">${fmt(linePrice)}</span>
+            <button class="btn-remove" data-idx="${idx}">הסר</button>
+          </div>`;
+        itemsEl.appendChild(row);
+      });
+
+      // qty buttons
+      itemsEl.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cart2 = getCart();
+          const i = +btn.dataset.idx;
+          const dir = +btn.dataset.dir;
+          cart2[i].qty = Math.max(1, cart2[i].qty + dir);
+          saveCart(cart2); renderCart();
+        });
+      });
+      // remove buttons
+      itemsEl.querySelectorAll('.btn-remove').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cart2 = getCart();
+          cart2.splice(+btn.dataset.idx, 1);
+          saveCart(cart2); renderCart();
+        });
+      });
+
+      // summary
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping  = subtotal >= FREE_SHIPPING ? 0 : 35;
+      const total     = subtotal + shipping;
+      document.getElementById('subtotal-val').textContent = fmt(subtotal);
+      document.getElementById('shipping-val').innerHTML  =
+        shipping === 0
+          ? '<span class="shipping-tag">חינם</span>'
+          : fmt(shipping);
+      document.getElementById('total-val').textContent = fmt(total);
+
+      renderRecommended(cart);
+    }
+
+    function renderRecommended(cart) {
+      const cartIds = new Set(cart.map(i => i.id));
+      const recs = CATALOG.filter(p => !cartIds.has(p.id)).slice(0, 4);
+      const recSection = document.getElementById('recommended');
+      const grid = document.getElementById('rec-grid');
+      if (recs.length === 0) { recSection.style.display = 'none'; return; }
+      recSection.style.display = 'block';
+      grid.innerHTML = '';
+      recs.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'rec-card';
+        card.innerHTML = `
+          <div class="rec-img-wrap">
+            <img class="rec-img" src="${p.imgs[0]}" alt="${p.name}" />
+            <img class="rec-img-hover" src="${p.imgs[1]}" alt="${p.name}" />
+          </div>
+          <p class="rec-cat">${p.catKey === 'women' ? 'נשים' : 'גברים'}</p>
+          <h3 class="rec-name">${p.name}</h3>
+          <p class="rec-price">${p.oldPrice ? `<span style="text-decoration:line-through;color:var(--gray);margin-left:6px">${fmt(p.oldPrice)}</span>` : ''}${fmt(p.price)}</p>`;
+        card.addEventListener('click', () => { window.location.href = `product.html?id=${p.id}`; });
+        grid.appendChild(card);
+      });
+    }
+
+    renderCart();
+  </script>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookie-banner">
+    <p class="cookie-text">
+      האתר משתמש בעוגיות כדי לשפר את חוויית הגלישה, להתאים תוכן ולנתח תנועה.
+      בהמשך הגלישה באתר אתם מסכימים לשימוש בעוגיות בהתאם ל<a href="privacy-policy.html">מדיניות הפרטיות</a> שלנו.
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-decline" onclick="nordeCookieChoice(false)">רק הכרחיות</button>
+      <button class="cookie-btn cookie-btn-accept" onclick="nordeCookieChoice(true)">קיבלתי</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const KEY = 'norde_cookie_consent';
+      const banner = document.getElementById('cookie-banner');
+      if (banner && !localStorage.getItem(KEY)) {
+        setTimeout(() => banner.classList.add('show'), 800);
+      }
+      window.nordeCookieChoice = function(accepted) {
+        localStorage.setItem(KEY, accepted ? 'accepted' : 'declined');
+        banner.classList.remove('show');
+      };
+    })();
+  </script>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-panel">
+      <div class="search-input-wrap">
+        <svg class="search-icon-lg" viewBox="0 0 24 24" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="חיפוש מוצרים..." autocomplete="off" />
+        <button class="search-close" id="search-close" aria-label="סגירה">✕</button>
+      </div>
+      <p class="search-hint" id="search-hint">הקלידו לפחות 2 תווים לחיפוש — למשל "פשתן", "סוודר" או "מכנס"</p>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    const NORDE_PRODUCTS = [
+      { id: 1,  name: "חולצת פשתן מינימלית",      cat: "נשים",  price: 420, img: "https://images.unsplash.com/photo-1594597881755-c9cc88d21552?auto=format&fit=crop&w=200&q=80" },
+      { id: 2,  name: "שמלת סליפ משי",             cat: "נשים",  price: 490, img: "https://images.unsplash.com/photo-1594739033447-80ab21e24b4c?auto=format&fit=crop&w=200&q=80" },
+      { id: 3,  name: "מכנסי קרפ רחבים",           cat: "נשים",  price: 520, img: "https://images.unsplash.com/photo-1765044006785-4b25587747c1?auto=format&fit=crop&w=200&q=80" },
+      { id: 4,  name: "ג'קט מובנה",                cat: "נשים",  price: 890, img: "https://images.unsplash.com/photo-1590399830217-8db7489f911e?auto=format&fit=crop&w=200&q=80" },
+      { id: 5,  name: "סריג צמר רך",               cat: "נשים",  price: 480, img: "https://images.unsplash.com/photo-1759229874914-c1ffdb3ebd0c?auto=format&fit=crop&w=200&q=80" },
+      { id: 6,  name: "חצאית מידי",                cat: "נשים",  price: 450, img: "https://images.unsplash.com/photo-1708363390932-15e8a29c0f56?auto=format&fit=crop&w=200&q=80" },
+      { id: 7,  name: "מכנסיים רחבים",             cat: "גברים", price: 580, img: "https://images.unsplash.com/photo-1743764252757-6d62eaa6fefc?auto=format&fit=crop&w=200&q=80" },
+      { id: 8,  name: "אוברשירט מובנה",            cat: "גברים", price: 650, img: "https://images.unsplash.com/photo-1677131618941-1888022e9ba8?auto=format&fit=crop&w=200&q=80" },
+      { id: 9,  name: "חולצת כותנה עם כפתורים",    cat: "גברים", price: 380, img: "https://images.unsplash.com/photo-1627686011747-74adda3d2343?auto=format&fit=crop&w=200&q=80" },
+      { id: 10, name: "מעיל כותנה ארוך",           cat: "גברים", price: 990, img: "https://images.unsplash.com/photo-1619603364937-8d7af41ef206?auto=format&fit=crop&w=200&q=80" },
+      { id: 11, name: "סוודר צמר עבה",             cat: "גברים", price: 480, img: "https://images.unsplash.com/photo-1574201635302-388dd92a4c3f?auto=format&fit=crop&w=200&q=80" },
+      { id: 12, name: "גולף צמר רך",               cat: "גברים", price: 420, img: "https://images.unsplash.com/photo-1605980776566-0486c3ac7617?auto=format&fit=crop&w=200&q=80" },
+    ];
+
+    (function() {
+      const trigger = document.getElementById('search-trigger');
+      const overlay = document.getElementById('search-overlay');
+      const input   = document.getElementById('search-input');
+      const results = document.getElementById('search-results');
+      const hint    = document.getElementById('search-hint');
+      const closeBtn = document.getElementById('search-close');
+      if (!trigger || !overlay) return;
+
+      function openSearch(e) {
+        if (e) e.preventDefault();
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => input.focus(), 60);
+      }
+      function closeSearch() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        input.value = '';
+        results.innerHTML = '';
+        hint.style.display = '';
+      }
+      trigger.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) closeSearch(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSearch(); });
+
+      input.addEventListener('input', () => {
+        const q = input.value.trim();
+        if (q.length < 2) { results.innerHTML = ''; hint.style.display = ''; return; }
+        hint.style.display = 'none';
+        const matches = NORDE_PRODUCTS.filter(p => p.name.includes(q) || p.cat.includes(q));
+        if (!matches.length) {
+          results.innerHTML = '<div class="search-empty">לא נמצאו תוצאות עבור "' + q + '"</div>';
+          return;
+        }
+        results.innerHTML = matches.map(p => `
+          <a class="search-result" href="product.html?id=${p.id}">
+            <img src="${p.img}" alt="${p.name}" />
+            <div class="search-result-info">
+              <div class="search-result-name">${p.name}</div>
+              <div class="search-result-cat">${p.cat}</div>
+            </div>
+            <div class="search-result-price">₪ ${p.price}</div>
+          </a>
+        `).join('');
+      });
+    })();
+  </script>
+
+</body>
+</html>

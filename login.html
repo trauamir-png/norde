@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDE — התחברות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --black:     #0A0A0A;
+      --white:     #FFFFFF;
+      --off-white: #F7F6F3;
+      --gray:      #888888;
+      --light:     #E8E6E1;
+      --gold:      #B8976A;
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'Heebo', sans-serif;
+    }
+    body {
+      background: var(--off-white); color: var(--black);
+      font-family: var(--sans); font-weight: 300;
+      direction: rtl; min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+
+    /* ── IMAGE SIDE ── */
+    .login-image {
+      position: relative; overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    }
+    .login-image-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to left, rgba(0,0,0,0.25), transparent 60%);
+    }
+    .login-image-brand {
+      position: absolute; bottom: 60px; right: 60px;
+      color: var(--white); text-align: right;
+    }
+    .login-image-name {
+      font-family: var(--serif); font-size: 40px; letter-spacing: 8px;
+      font-weight: 300; direction: ltr; display: block; margin-bottom: 8px;
+    }
+    .login-image-tagline { font-size: 11px; letter-spacing: 3px; opacity: 0.6; }
+
+    /* ── FORM SIDE ── */
+    .login-form-side {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 60px 80px; min-height: 100vh;
+    }
+    .login-box { width: 100%; max-width: 380px; }
+
+    .login-logo {
+      font-family: var(--serif); font-size: 28px; letter-spacing: 6px;
+      font-weight: 300; direction: ltr; text-decoration: none;
+      color: var(--black); display: block; text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .login-label { font-size: 11px; letter-spacing: 3px; color: var(--gold); margin-bottom: 14px; text-align: center; display: block; }
+    .login-title { font-family: var(--serif); font-size: 36px; font-weight: 300; text-align: center; margin-bottom: 40px; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label { font-size: 11px; letter-spacing: 1px; color: var(--gray); display: block; margin-bottom: 8px; }
+    .form-input {
+      width: 100%; padding: 14px 16px;
+      border: 1px solid var(--light); background: var(--white);
+      font-family: var(--sans); font-size: 14px; color: var(--black);
+      outline: none; transition: border-color 0.2s; direction: ltr;
+    }
+    .form-input:focus { border-color: var(--black); }
+    .form-input::placeholder { color: var(--gray); font-size: 13px; }
+
+    .form-options {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 28px; font-size: 12px;
+    }
+    .form-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .form-check input { width: 14px; height: 14px; cursor: pointer; accent-color: var(--black); }
+    .form-check span { color: var(--gray); }
+    .form-forgot { color: var(--gray); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+    .form-forgot:hover { color: var(--black); }
+
+    .btn-login {
+      width: 100%; padding: 16px;
+      background: var(--black); color: var(--white);
+      font-family: var(--sans); font-size: 12px; letter-spacing: 2px;
+      border: none; cursor: pointer; transition: background 0.3s;
+      margin-bottom: 16px;
+    }
+    .btn-login:hover { background: #2a2a2a; }
+
+    .divider-text {
+      text-align: center; font-size: 11px; color: var(--gray);
+      position: relative; margin: 24px 0;
+    }
+    .divider-text::before, .divider-text::after {
+      content: ''; position: absolute; top: 50%;
+      width: 42%; height: 1px; background: var(--light);
+    }
+    .divider-text::before { right: 0; }
+    .divider-text::after  { left: 0; }
+
+    .btn-google {
+      width: 100%; padding: 14px;
+      background: var(--white); color: var(--black);
+      font-family: var(--sans); font-size: 12px; letter-spacing: 0.5px;
+      border: 1px solid var(--light); cursor: pointer; transition: border-color 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-google:hover { border-color: var(--black); }
+    .btn-google svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .login-footer-text {
+      text-align: center; margin-top: 32px;
+      font-size: 12px; color: var(--gray);
+    }
+    .login-footer-text a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+
+    .login-back {
+      position: fixed; top: 28px; right: 40px;
+      font-size: 12px; color: var(--gray); text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .login-back:hover { color: var(--black); }
+
+    /* ── TABS ── */
+    .login-tabs {
+      display: flex; border-bottom: 1px solid var(--light);
+      margin-bottom: 36px;
+    }
+    .login-tab {
+      flex: 1; padding: 14px; text-align: center;
+      font-size: 12px; letter-spacing: 1px; cursor: pointer;
+      background: none; border: none; color: var(--gray);
+      font-family: var(--sans); border-bottom: 2px solid transparent;
+      transition: all 0.2s; margin-bottom: -1px;
+    }
+    .login-tab.active { color: var(--black); border-bottom-color: var(--black); }
+
+    .form-panel { display: none; }
+    .form-panel.active { display: block; }
+
+    @media (max-width: 768px) {
+      body { grid-template-columns: 1fr; }
+      .login-image { display: none; }
+      .login-form-side { padding: 50px 32px; }
+      .login-back { right: 24px; }
+    }
+    /* ── COOKIE BANNER ── */
+    .cookie-banner {
+      position: fixed; bottom: 0; right: 0; left: 0; z-index: 200;
+      background: var(--black); color: var(--white);
+      padding: 22px 60px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      transform: translateY(100%); transition: transform 0.5s ease;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+    }
+    .cookie-banner.show { transform: translateY(0); }
+    .cookie-text { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
+    .cookie-text a { color: var(--white); text-decoration: underline; }
+    .cookie-actions { display: flex; gap: 12px; flex-shrink: 0; }
+    .cookie-btn { font-size: 12px; letter-spacing: 1px; padding: 12px 26px; cursor: pointer; border: none; font-family: var(--sans); transition: background 0.3s, opacity 0.3s; white-space: nowrap; }
+    .cookie-btn-accept { background: var(--white); color: var(--black); }
+    .cookie-btn-accept:hover { background: var(--light); }
+    .cookie-btn-decline { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); }
+    .cookie-btn-decline:hover { color: var(--white); border-color: rgba(255,255,255,0.5); }
+    @media (max-width: 900px) {
+      .cookie-banner { flex-direction: column; align-items: flex-start; padding: 20px 24px; gap: 16px; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-image">
+    <div class="login-image-overlay"></div>
+    <div class="login-image-brand">
+      <span class="login-image-name">NORDE</span>
+      <span class="login-image-tagline">Less is everything.</span>
+    </div>
+  </div>
+
+  <div class="login-form-side">
+    <a href="index.html" class="login-back">← חזרה לאתר</a>
+
+    <div class="login-box">
+      <a href="index.html" class="login-logo">NORDE</a>
+
+      <div class="login-tabs">
+        <button class="login-tab active" data-tab="signin">התחברות</button>
+        <button class="login-tab" data-tab="signup">הרשמה</button>
+      </div>
+
+      <!-- SIGN IN -->
+      <div class="form-panel active" id="panel-signin">
+        <span class="login-label">ברוכים השבים</span>
+        <h1 class="login-title">כניסה לחשבון</h1>
+
+        <form onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="email-in">כתובת אימייל</label>
+            <input class="form-input" id="email-in" type="email" placeholder="your@email.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pass-in">סיסמה</label>
+            <input class="form-input" id="pass-in" type="password" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+
+          <div class="form-options">
+            <label class="form-check">
+              <input type="checkbox" />
+              <span>זכור אותי</span>
+            </label>
+            <a href="#" class="form-forgot">שכחתי סיסמה</a>
+          </div>
+
+          <button class="btn-login" type="submit">כניסה</button>
+        </form>
+
+        <div class="divider-text">או</div>
+
+        <button class="btn-google">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          המשך עם Google
+        </button>
+
+        <p class="login-footer-text">
+          אין לך חשבון? <a href="#" onclick="switchTab('signup'); return false;">הירשם עכשיו</a>
+        </p>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="form-panel" id="panel-signup">
+        <span class="login-label">הצטרפות ל-NORDE</span>
+        <h1 class="login-title">יצירת חשבון</h1>
+
+        <form onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="name-up">שם מלא</label>
+            <input class="form-input" id="name-up" type="text" placeholder="ישראל ישראלי" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email-up">כתובת אימייל</label>
+            <input class="form-input" id="email-up" type="email" placeholder="your@email.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pass-up">סיסמה</label>
+            <input class="form-input" id="pass-up" type="password" placeholder="לפחות 8 תווים" autocomplete="new-password" />
+          </div>
+
+          <div class="form-options">
+            <label class="form-check">
+              <input type="checkbox" />
+              <span>אני מסכים לתנאי השימוש</span>
+            </label>
+          </div>
+
+          <button class="btn-login" type="submit">יצירת חשבון</button>
+        </form>
+
+        <div class="divider-text">או</div>
+
+        <button class="btn-google">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          הרשמה עם Google
+        </button>
+
+        <p class="login-footer-text">
+          כבר יש לך חשבון? <a href="#" onclick="switchTab('signin'); return false;">כניסה</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.login-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+    }
+    document.querySelectorAll('.login-tab').forEach(t => {
+      t.addEventListener('click', () => switchTab(t.dataset.tab));
+    });
+  </script>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookie-banner">
+    <p class="cookie-text">
+      האתר משתמש בעוגיות כדי לשפר את חוויית הגלישה, להתאים תוכן ולנתח תנועה.
+      בהמשך הגלישה באתר אתם מסכימים לשימוש בעוגיות בהתאם ל<a href="privacy-policy.html">מדיניות הפרטיות</a> שלנו.
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-decline" onclick="nordeCookieChoice(false)">רק הכרחיות</button>
+      <button class="cookie-btn cookie-btn-accept" onclick="nordeCookieChoice(true)">קיבלתי</button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const KEY = 'norde_cookie_consent';
+      const banner = document.getElementById('cookie-banner');
+      if (banner && !localStorage.getItem(KEY)) {
+        setTimeout(() => banner.classList.add('show'), 800);
+      }
+      window.nordeCookieChoice = function(accepted) {
+        localStorage.setItem(KEY, accepted ? 'accepted' : 'declined');
+        banner.classList.remove('show');
+      };
+    })();
+  </script>
+
+</body>
+</html>
